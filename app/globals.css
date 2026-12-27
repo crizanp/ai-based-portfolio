@@ -609,6 +609,32 @@ a {
   gap: 10px;
 }
 
+html:not([data-theme='light']) .chat-dock {
+  --ink: #181715;
+  --prose: #383530;
+  --muted: #625e57;
+  --bullet: #969188;
+  --rule: #dedad0;
+  --underline: #b5b0a4;
+  --surface: #eae6dd;
+  --surface-hover: #e0dbd0;
+  --border-strong: #cfc9bc;
+  --panel-bg: rgba(250, 248, 243, 0.96);
+}
+
+html[data-theme='light'] .chat-dock {
+  --ink: #f1efe9;
+  --prose: #d7d4cd;
+  --muted: #a8a49b;
+  --bullet: #969188;
+  --rule: #44423d;
+  --underline: #77736a;
+  --surface: #262522;
+  --surface-hover: #31302c;
+  --border-strong: #4c4943;
+  --panel-bg: rgba(26, 26, 25, 0.96);
+}
+
 .chat-panel {
   background: var(--panel-bg);
   backdrop-filter: blur(20px);
@@ -822,68 +848,62 @@ a {
 
 /* Closed state: frosted blurry white oval glass pill */
 .chat-bar-closed {
-  background: rgba(255, 255, 255, 0.88);
+  background: var(--panel-bg);
   backdrop-filter: blur(26px) saturate(170%);
   -webkit-backdrop-filter: blur(26px) saturate(170%);
-  border: 1px solid rgba(255, 255, 255, 0.94);
+  border: 1px solid var(--border-strong);
   box-shadow: 0 14px 36px rgba(0, 0, 0, 0.24),
     inset 0 1px 0 rgba(255, 255, 255, 0.95);
 }
 
 .chat-bar-closed:hover {
-  background: rgba(255, 255, 255, 0.94);
-}
-
-html[data-theme='light'] .chat-bar-closed {
-  border-color: rgba(26, 25, 23, 0.1);
-  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12),
-    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  background: var(--surface-hover);
 }
 
 .chat-bar-closed .chat-spark {
-  color: #4b4842;
+  color: var(--muted);
 }
 
 .chat-bar-open .chat-spark {
-  color: #4b4842;
+  color: var(--muted);
 }
 
 .chat-bar-closed input {
-  color: #181715;
+  color: var(--ink);
 }
 
 .chat-bar-open input {
-  color: #181715;
+  color: var(--ink);
 }
 
 .chat-bar-open input::placeholder,
 .chat-bar-closed input::placeholder {
-  color: #5c5952;
+  color: var(--muted);
   opacity: 1;
 }
 
 .chat-bar-closed .chat-send {
   border-radius: 9999px;
-  background: #1c1c1b;
-  border-color: #1c1c1b;
-  color: #ffffff;
+  background: var(--surface);
+  border-color: var(--border-strong);
+  color: var(--ink);
 }
 
 .chat-bar-closed .chat-send:hover:not(:disabled) {
-  background: #333230;
-  border-color: #333230;
+  background: var(--surface-hover);
+  border-color: var(--underline);
 }
 
 .chat-bar-open {
-  background: rgba(255, 255, 255, 0.88);
+  background: var(--panel-bg);
   backdrop-filter: blur(20px) saturate(150%);
   -webkit-backdrop-filter: blur(20px) saturate(150%);
-  border: 1px solid rgba(255, 255, 255, 0.94);
+  border: 1px solid var(--border-strong);
   box-shadow: 0 14px 34px rgba(0, 0, 0, 0.24);
 }
 
 .chat-bar-open:focus-within {
-  border-color: rgba(255, 255, 255, 0.94);
+  border-color: var(--underline);
 }
 
 .chat-spark {
@@ -908,40 +928,6 @@ html[data-theme='light'] .chat-bar-closed {
 .chat-bar input::placeholder {
   color: var(--muted);
   opacity: 1;
-}
-
-html[data-theme='light'] .chat-bar-open,
-html[data-theme='light'] .chat-bar-closed {
-  background: rgba(28, 28, 27, 0.9);
-  border-color: rgba(255, 255, 255, 0.2);
-}
-
-html[data-theme='light'] .chat-bar-open:hover,
-html[data-theme='light'] .chat-bar-closed:hover {
-  background: rgba(28, 28, 27, 0.96);
-}
-
-html[data-theme='light'] .chat-bar-open:focus-within {
-  border-color: rgba(255, 255, 255, 0.32);
-}
-
-html[data-theme='light'] .chat-bar-open .chat-spark,
-html[data-theme='light'] .chat-bar-closed .chat-spark,
-html[data-theme='light'] .chat-bar-open input,
-html[data-theme='light'] .chat-bar-closed input {
-  color: var(--ink);
-}
-
-html[data-theme='light'] .chat-bar-open input::placeholder,
-html[data-theme='light'] .chat-bar-closed input::placeholder {
-  color: rgba(241, 239, 233, 0.72);
-}
-
-html[data-theme='light'] .chat-bar-open .chat-send,
-html[data-theme='light'] .chat-bar-closed .chat-send {
-  color: #181715;
-  background: #f1efe9;
-  border-color: #f1efe9;
 }
 
 .chat-send {
@@ -1075,13 +1061,13 @@ html[data-theme='light'] .chat-bar-closed .chat-send {
   }
 
   .chat-bar-closed {
-    background: rgba(255, 255, 255, 0.88);
+    background: var(--panel-bg);
     backdrop-filter: blur(18px) saturate(150%);
     -webkit-backdrop-filter: blur(18px) saturate(150%);
   }
 
   .chat-bar-open {
-    background: rgba(255, 255, 255, 0.88);
+    background: var(--panel-bg);
   }
 
   .chat-bar input {
