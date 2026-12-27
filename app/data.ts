@@ -27,6 +27,7 @@ export type Project = {
   slug: string;
   title: string;
   category: string;
+  liveUrl?: string;
   description: string;
   contribution: string;
   technologies: string[];
@@ -153,6 +154,18 @@ export const profileKnowledge = {
 } as const;
 
 export const projects: Project[] = [
+  {
+    slug: '3d-portfolio',
+    title: '3D Portfolio — Scroll-Driven Experience',
+    category: 'Interactive Design · 3D Web Experience',
+    liveUrl: 'https://3d.srijanpokhrel.com.np',
+    description:
+      'A separate portfolio experience featuring scroll-driven 3D visuals and interactive storytelling.',
+    contribution:
+      'An independent web experience presenting portfolio work through a three-dimensional, scroll-based interface.',
+    technologies: ['3D Web Design', 'Scroll-Driven Interaction'],
+    visibility: 'public'
+  },
   {
     slug: 'foxbeep',
     title: 'Foxbeep — AI-Powered Software Platform',

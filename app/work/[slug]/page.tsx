@@ -61,6 +61,17 @@ export default function WorkPage({ params }: { params: { slug: string } }) {
         <p>{project.contribution}</p>
       </div>
 
+      {project.liveUrl && (
+        <a
+          className="project-live-link"
+          href={project.liveUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Visit the live 3D portfolio ↗
+        </a>
+      )}
+
       <section className="project-technologies" aria-label="Technologies">
         <h2>Technologies</h2>
         <ul className="note-bullets">
@@ -70,9 +81,15 @@ export default function WorkPage({ params }: { params: { slug: string } }) {
         </ul>
       </section>
 
-      <p className="project-coming-soon">
-        Full case study, screenshots and live links are being prepared.
-      </p>
+      {project.liveUrl ? (
+        <p className="project-coming-soon">
+          Open the live site to explore the scroll-driven 3D experience.
+        </p>
+      ) : (
+        <p className="project-coming-soon">
+          Full case study, screenshots and live links are being prepared.
+        </p>
+      )}
     </main>
   );
 }

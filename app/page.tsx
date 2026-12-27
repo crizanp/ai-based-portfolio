@@ -6,6 +6,7 @@ import { useState } from 'react';
 import { blogs, notes, projects } from './data';
 
 const selectedWorkSlugs = [
+  '3d-portfolio',
   'kati-rupaya',
   'foxbeep',
   'solubility-prediction',
@@ -16,15 +17,19 @@ const selectedWorkSlugs = [
 const selectedWork = selectedWorkSlugs
   .map((slug) => projects.find((project) => project.slug === slug))
   .filter((project): project is (typeof projects)[number] => Boolean(project));
+const LIST_PAGE_SIZE = 6;
 
 export default function Home() {
   const [bioMode, setBioMode] = useState<'default' | 'long'>('default');
+  const [visibleNotes, setVisibleNotes] = useState(LIST_PAGE_SIZE);
+  const [visibleBlogs, setVisibleBlogs] = useState(LIST_PAGE_SIZE);
+  const [visibleWork, setVisibleWork] = useState(LIST_PAGE_SIZE);
 
   return (
     <main className="page">
       <div className="layout">
         <div className="content">
-          <h1 className="handle">Srijan Pokhrel</h1>
+          <h1 className="handle">@srijanpokhrel</h1>
           <p className="home-specialty">
             AI/ML Engineer &amp; Software Engineer in Nepal
           </p>
@@ -183,7 +188,7 @@ export default function Home() {
             <h2>Notes</h2>
 
             <ul className="notes-list">
-              {notes.map((note) => (
+              {notes.slice(0, visibleNotes).map((note) => (
                 <li key={note.slug}>
                   <Link
                     className="note-link"
@@ -194,6 +199,17 @@ export default function Home() {
                 </li>
               ))}
             </ul>
+            {visibleNotes < notes.length && (
+              <button
+                className="load-more"
+                type="button"
+                onClick={() =>
+                  setVisibleNotes((count) => count + LIST_PAGE_SIZE)
+                }
+              >
+                Load more notes ↓
+              </button>
+            )}
           </section>
 
           {/* Blogs */}
@@ -201,7 +217,7 @@ export default function Home() {
             <h2>Blogs</h2>
 
             <ul className="blog-rows">
-              {blogs.map((post) => (
+              {blogs.slice(0, visibleBlogs).map((post) => (
                 <li key={post.slug}>
                   <Link
                     className="blog-row-link"
@@ -218,6 +234,17 @@ export default function Home() {
                 </li>
               ))}
             </ul>
+            {visibleBlogs < blogs.length && (
+              <button
+                className="load-more"
+                type="button"
+                onClick={() =>
+                  setVisibleBlogs((count) => count + LIST_PAGE_SIZE)
+                }
+              >
+                Load more blogs ↓
+              </button>
+            )}
           </section>
 
           {/* Selected Work */}
@@ -225,7 +252,7 @@ export default function Home() {
             <h2>Selected Work</h2>
 
             <ul className="blog-rows">
-              {selectedWork.map((item) => (
+              {selectedWork.slice(0, visibleWork).map((item) => (
                 <li key={item.slug}>
                   <Link
                     className="work-row"
@@ -242,6 +269,17 @@ export default function Home() {
                 </li>
               ))}
             </ul>
+            {visibleWork < selectedWork.length && (
+              <button
+                className="load-more"
+                type="button"
+                onClick={() =>
+                  setVisibleWork((count) => count + LIST_PAGE_SIZE)
+                }
+              >
+                Load more work ↓
+              </button>
+            )}
           </section>
 
           {/* Footer */}
