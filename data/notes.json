@@ -1,0 +1,544 @@
+[
+  {
+    "slug": "things-i-believe",
+    "title": "Things I believe",
+    "sections": [
+      {
+        "heading": "Building useful technology",
+        "points": [
+          "A working solution is more valuable than an impressive demonstration that nobody uses.",
+          "Good software should solve a real problem, reduce friction or make something meaningfully easier.",
+          "Complexity should be justified by a requirement, not introduced just because a technology is available.",
+          "The best starting point is understanding the problem, not choosing the framework.",
+          "A simple solution that works consistently is often better than an advanced solution that requires constant attention.",
+          "Shipping early creates opportunities to learn from actual users instead of making assumptions in isolation.",
+          "Features should earn their place in a product. More features do not automatically mean more value.",
+          "A product is not finished when the code works. It is finished when people can use it reliably.",
+          "The best feature is sometimes the one users never notice because it simply works.",
+          "Good engineering is measured by the problems solved, not by the number of technologies used.",
+          "A solution should fit the scale and needs of the problem instead of preparing for imaginary millions of users.",
+          "Software should make existing workflows better, not force people to adopt unnecessary complexity."
+        ]
+      },
+      {
+        "heading": "Engineering and learning",
+        "points": [
+          "Strong fundamentals outlast framework trends.",
+          "Readable code is a long-term investment for everyone who works on the project later.",
+          "Reliability is a feature, not an afterthought.",
+          "Curiosity is more useful than pretending to know everything.",
+          "The ability to learn an unfamiliar technology is one of the most valuable engineering skills.",
+          "Documentation is part of engineering, not an optional activity after development.",
+          "Understanding why something works is more valuable than memorizing how to implement it.",
+          "A good developer knows how to write code. A better engineer knows when not to write more code.",
+          "Technical decisions should be guided by requirements, constraints and trade-offs.",
+          "Debugging is not just finding errors; it is understanding how a system behaves.",
+          "Feedback should improve the work, not become a personal disagreement.",
+          "Consistency in small engineering decisions produces maintainable systems over time."
+        ]
+      },
+      {
+        "heading": "Work, creativity and problem-solving",
+        "points": [
+          "There is usually more than one way to solve a technical problem.",
+          "A different perspective can be more valuable than another complicated algorithm.",
+          "I would rather ask a basic question early than make an expensive assumption.",
+          "Good collaboration begins with clear communication and shared understanding.",
+          "Creativity is not limited to design; architecture and problem-solving require it too.",
+          "Knowing the limitations of a tool is as important as knowing its capabilities.",
+          "Technology changes quickly, but the ability to reason about problems remains valuable.",
+          "I do not need to know everything before starting. I need to know how to find out.",
+          "Build something, learn from it, improve it and repeat."
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "understanding-ai",
+    "title": "Understanding AI",
+    "sections": [
+      {
+        "heading": "AI beyond the demo",
+        "points": [
+          "A model is only one component of an intelligent application.",
+          "Data quality and evaluation matter as much as model selection.",
+          "AI outputs should be validated before they affect important workflows.",
+          "Applications need sensible fallbacks when models are uncertain or unavailable.",
+          "Latency, cost, privacy and reliability matter in production.",
+          "A successful AI product needs a clear user experience around the model.",
+          "A chatbot is not automatically an intelligent product simply because it can generate text.",
+          "The useful question is not whether AI can do something, but whether it should be used for that particular problem.",
+          "AI systems should communicate uncertainty instead of presenting every generated response as a fact.",
+          "A model that performs well in a controlled demonstration may behave differently with real user inputs.",
+          "Model performance should be evaluated continuously as data and user behavior change.",
+          "An AI feature should have a clear purpose beyond making a product look innovative."
+        ]
+      },
+      {
+        "heading": "Understanding machine learning",
+        "points": [
+          "Machine learning allows systems to identify patterns from data rather than relying entirely on explicitly written rules.",
+          "The quality and representativeness of training data strongly influence model performance.",
+          "Training accuracy alone does not tell us how well a model generalizes to unseen data.",
+          "Training, validation and testing datasets serve different purposes and should be separated carefully.",
+          "Overfitting happens when a model learns training-specific patterns that do not generalize well.",
+          "A simple baseline model provides an important reference before experimenting with more complex approaches.",
+          "The choice of evaluation metric should depend on the actual problem.",
+          "Data leakage can make a model appear much better during evaluation than it will perform in practice.",
+          "Feature representation can have a significant impact on model performance.",
+          "Model complexity should be balanced against interpretability, computational cost and available data.",
+          "Good experiments should be reproducible and based on clearly defined evaluation methods."
+        ]
+      },
+      {
+        "heading": "Generative AI and large language models",
+        "points": [
+          "Large language models generate responses based on learned patterns and context; fluent output does not guarantee factual accuracy.",
+          "Prompt engineering is useful, but it cannot compensate for missing information or poor system design.",
+          "Context management is important when building applications around language models.",
+          "Retrieval-augmented generation can help connect language models to relevant external knowledge.",
+          "Structured outputs are useful when model responses need to be processed by software.",
+          "Tool calling allows language models to interact with external functions and systems.",
+          "Applications should validate model-generated data before using it in business operations.",
+          "Longer prompts are not necessarily better prompts.",
+          "The quality of an AI application depends on how well the model is integrated into its surrounding workflow.",
+          "Model selection should consider response quality, latency, context limits, privacy and cost.",
+          "A useful AI agent needs clearly defined tools, permissions and boundaries.",
+          "Human review remains valuable when decisions have significant consequences."
+        ]
+      },
+      {
+        "heading": "Responsible AI engineering",
+        "points": [
+          "User data should be handled with appropriate privacy and security controls.",
+          "Applications should not request more information than they actually need.",
+          "AI-generated content should be identifiable where transparency is important.",
+          "Systems should be tested against unexpected and potentially harmful inputs.",
+          "Sensitive operations should use explicit authorization and appropriate safeguards.",
+          "AI should assist human decision-making responsibly rather than create false confidence.",
+          "Developers should understand the limitations of the models they integrate.",
+          "Reliable AI products require technical quality and thoughtful product decisions."
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "applied-ml-vision",
+    "title": "Applied ML & computer vision",
+    "sections": [
+      {
+        "heading": "Lessons from Kati Rupaya",
+        "points": [
+          "Computer vision becomes interesting when it moves beyond clean sample images and starts dealing with real-world conditions.",
+          "Clean training images do not represent every environment in which an application will operate.",
+          "Lighting, camera angles, distance, background and object condition can affect predictions.",
+          "Dataset diversity is essential for building recognition systems that behave consistently.",
+          "A model should be evaluated using examples that represent actual usage conditions.",
+          "Image preprocessing can influence the information available to a model.",
+          "A useful recognition system needs more than a capable model; it also needs a good application experience.",
+          "Mobile inference requires attention to model size, memory consumption and response time.",
+          "A prediction is only useful when it is communicated clearly to the user.",
+          "Audio and visual feedback can make recognition applications more accessible and practical.",
+          "Real-world testing often reveals problems that are not visible during training.",
+          "Model confidence should be handled carefully instead of treating every prediction as equally reliable."
+        ]
+      },
+      {
+        "heading": "The computer vision workflow",
+        "points": [
+          "Begin by defining exactly what the application needs to recognize.",
+          "Collect or prepare a dataset that represents the target environment.",
+          "Inspect the dataset for incorrect labels, duplicates and class imbalance.",
+          "Apply preprocessing consistently across training and inference.",
+          "Choose an appropriate model based on the task and available resources.",
+          "Establish a baseline before optimizing the model.",
+          "Evaluate performance across different classes and conditions rather than relying on one overall score.",
+          "Test inference with actual camera inputs and realistic image quality.",
+          "Consider model optimization when deploying to resource-constrained devices.",
+          "Monitor application performance as well as prediction accuracy."
+        ]
+      },
+      {
+        "heading": "Building computer vision products",
+        "points": [
+          "The camera experience is part of the product, not just an input method.",
+          "Users need feedback when an image is blurry, incomplete or unsuitable for recognition.",
+          "Inference should feel responsive enough for the intended interaction.",
+          "Applications should have a clear behavior when the model cannot identify an object confidently.",
+          "The user interface should avoid presenting uncertain predictions as guaranteed results.",
+          "A good mobile ML application balances model performance, usability and device limitations.",
+          "The final goal is not simply to run a model but to make its predictions useful to people."
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "shipping-ai-products",
+    "title": "Shipping AI products",
+    "sections": [
+      {
+        "heading": "From model to product",
+        "points": [
+          "Start with the business or user problem, not the model.",
+          "A production feature needs monitoring, evaluation and fallback behavior.",
+          "Measure usefulness and time saved, not only model accuracy.",
+          "A simple workflow improvement can be more valuable than a complicated AI feature.",
+          "The model should fit into an existing product workflow instead of making users learn an entirely new process unnecessarily.",
+          "AI integration should be evaluated based on its actual impact on the user experience.",
+          "An AI feature should have predictable behavior when external services are unavailable.",
+          "Model response times can directly affect how users perceive the entire application.",
+          "The overall system should remain understandable even when its model component changes.",
+          "A feature that works only with carefully written prompts is not necessarily ready for production.",
+          "The application should clearly communicate when an operation is complete, uncertain or unsuccessful.",
+          "AI should simplify workflows rather than add another layer of manual verification."
+        ]
+      },
+      {
+        "heading": "System architecture for AI applications",
+        "points": [
+          "Keep model communication separate from unrelated business logic where practical.",
+          "Use backend services to protect API credentials and control access to external providers.",
+          "Validate user input before sending requests to an AI service.",
+          "Set appropriate request timeouts and handle failures gracefully.",
+          "Use caching when repeated requests can safely reuse previous results.",
+          "Consider rate limits, quotas and provider availability during architecture design.",
+          "Structured model responses make downstream application logic easier to maintain.",
+          "Maintain logs and evaluation records without unnecessarily storing sensitive user information.",
+          "Keep the application flexible enough to replace or upgrade the underlying model.",
+          "Treat AI service responses as external input that requires validation."
+        ]
+      },
+      {
+        "heading": "Measuring product quality",
+        "points": [
+          "Accuracy is important, but it is not the only measure of product success.",
+          "Response time should be evaluated from the users perspective.",
+          "Monitor failure rates and cases where the model cannot provide a useful response.",
+          "Collect meaningful feedback to discover where the feature helps or creates friction.",
+          "Compare the workflow before and after introducing AI.",
+          "Measure operational cost alongside user value.",
+          "A smaller, faster and sufficiently capable model may be better than a larger expensive model.",
+          "Continuous evaluation helps prevent quality from silently declining."
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "data-before-models",
+    "title": "Data before models",
+    "sections": [
+      {
+        "heading": "What working with data taught me",
+        "points": [
+          "Clean SQL and structured data answer many business questions.",
+          "Poor data quality cannot be fixed by choosing a more advanced model.",
+          "Understand the dataset before selecting an algorithm.",
+          "Feature preparation and validation deserve careful attention.",
+          "Data is not automatically meaningful just because it is stored in a database.",
+          "Understanding the business process helps explain what a particular field or metric actually represents.",
+          "Missing values, duplicate records and inconsistent formats can affect downstream analysis.",
+          "Data validation should happen before incorrect information spreads through multiple systems.",
+          "The same number can have different meanings depending on how it was collected and calculated.",
+          "Good reporting requires clear definitions of metrics and consistent calculations.",
+          "Reliable data workflows are often more valuable than complicated analytical dashboards.",
+          "Data cleaning is not glamorous, but it is one of the most important parts of data work."
+        ]
+      },
+      {
+        "heading": "SQL and relational databases",
+        "points": [
+          "SQL is one of the most practical tools for understanding business information.",
+          "A good database structure represents real relationships between entities.",
+          "Primary keys and foreign keys help maintain data integrity.",
+          "Joins are powerful, but incorrect join conditions can silently produce misleading results.",
+          "Indexes should be designed around actual query patterns.",
+          "Query performance should be measured using realistic data volumes.",
+          "Transactions help maintain consistency when multiple database changes belong together.",
+          "Database constraints protect data at the storage layer.",
+          "Pagination is important when working with large datasets.",
+          "Analytical queries may require different optimization strategies from transactional queries.",
+          "Database design should consider future changes without introducing unnecessary complexity.",
+          "Reliable backups and tested recovery procedures are part of database engineering."
+        ]
+      },
+      {
+        "heading": "Preparing data for machine learning",
+        "points": [
+          "Explore the data before choosing a model.",
+          "Understand the target variable and the features available to predict it.",
+          "Identify missing values, unusual observations and inconsistent records.",
+          "Check whether features contain information that would not be available at prediction time.",
+          "Avoid data leakage between training and evaluation datasets.",
+          "Use preprocessing steps consistently during training and inference.",
+          "Feature engineering should be guided by the problem and domain knowledge.",
+          "Document dataset assumptions so experiments can be reproduced.",
+          "A reliable evaluation process starts with understanding how the data was collected.",
+          "The quality of a machine learning project depends heavily on the quality of its dataset."
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "full-stack-systems",
+    "title": "Full-stack systems",
+    "sections": [
+      {
+        "heading": "Production engineering",
+        "points": [
+          "Frontend, backend and database design should support the same product requirements.",
+          "A good full-stack application is more than separate technologies connected by API requests.",
+          "WebSockets need clear event contracts and reliable state handling.",
+          "Database transactions protect consistency.",
+          "Keep schemas understandable and migrations safe.",
+          "Frontend validation improves user experience, but backend validation remains essential.",
+          "The backend should enforce important business rules rather than trusting the browser.",
+          "Loading states, empty states and error states are part of a complete interface.",
+          "A feature should be tested across the complete user workflow.",
+          "Good architecture makes changes easier without requiring every part of the application to be rewritten.",
+          "The right amount of abstraction makes code easier to maintain; excessive abstraction makes it harder to understand.",
+          "Production systems need observability, security and reliable deployment processes."
+        ]
+      },
+      {
+        "heading": "Frontend engineering",
+        "points": [
+          "A user interface should make the next action clear.",
+          "Accessibility should be considered during development rather than added at the end.",
+          "Reusable components help maintain consistency across an application.",
+          "Component abstractions should represent meaningful UI patterns.",
+          "State should live at the appropriate level instead of being shared everywhere.",
+          "Expensive rendering should be optimized when there is a demonstrated performance issue.",
+          "Responsive design should be tested across realistic screen sizes.",
+          "A minimal interface still needs clear navigation, useful feedback and good hierarchy.",
+          "TypeScript can make larger applications easier to reason about.",
+          "Design decisions should support usability rather than visual decoration alone."
+        ]
+      },
+      {
+        "heading": "Backend and application integration",
+        "points": [
+          "The backend is responsible for enforcing business rules and protecting application data.",
+          "API contracts should remain predictable as the application grows.",
+          "Authentication identifies a user, while authorization determines what that user can do.",
+          "External integrations should include error handling and sensible timeouts.",
+          "Background processing is useful for tasks that should not block user-facing requests.",
+          "Idempotent operations help prevent duplicate actions in retry-prone workflows.",
+          "Separate concerns when it makes the system easier to understand and maintain.",
+          "Reliable application behavior matters more than using the newest backend framework."
+        ]
+      },
+      {
+        "heading": "Building for real users",
+        "points": [
+          "Understand the people and workflows behind the requirements.",
+          "Test with realistic records and realistic usage patterns.",
+          "Consider what happens when multiple users modify the same information.",
+          "Think about permissions before implementing sensitive operations.",
+          "Use meaningful error messages to help users recover from problems.",
+          "A good application should remain usable when data is missing or an external service is unavailable.",
+          "Documentation and support considerations are part of shipping software.",
+          "The goal is to deliver a product that remains useful after the developer moves to the next project."
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "api-backend-craft",
+    "title": "API & backend craft",
+    "sections": [
+      {
+        "heading": "Interfaces that last",
+        "points": [
+          "Consistent naming and clear error messages save debugging time.",
+          "Validate incoming data at system boundaries.",
+          "Separate analytical workloads from transactional paths when needed.",
+          "Logs should help explain what happened when something goes wrong.",
+          "API responses should follow consistent structures.",
+          "HTTP status codes should communicate the actual result of a request.",
+          "Request validation should happen before business logic is executed.",
+          "Avoid exposing internal database details or sensitive information in error responses.",
+          "API documentation reduces misunderstandings between frontend and backend development.",
+          "Versioning should be considered when existing clients depend on an API contract.",
+          "Keep authentication and authorization checks close to protected operations.",
+          "A good API should be understandable to someone who did not build it."
+        ]
+      },
+      {
+        "heading": "Database and performance",
+        "points": [
+          "Understand query execution before trying random performance optimizations.",
+          "Indexes can improve reads but also introduce additional write and storage costs.",
+          "Avoid unnecessary database queries inside repeated loops.",
+          "Connection pooling helps applications manage database connections efficiently.",
+          "Transactions should be used where multiple operations need to remain consistent.",
+          "Caching should have a clear invalidation strategy.",
+          "Slow endpoints should be investigated using actual measurements.",
+          "Pagination should be considered when an endpoint can return large collections.",
+          "Database migrations should be reviewed and tested before production deployment.",
+          "Backups are useful only when restoration has also been tested."
+        ]
+      },
+      {
+        "heading": "Security and reliability",
+        "points": [
+          "Never trust incoming client data by default.",
+          "Environment variables help keep secrets out of source code.",
+          "Use appropriate password hashing rather than storing plaintext passwords.",
+          "Apply authorization checks on the server for sensitive operations.",
+          "Rate limiting helps protect public endpoints from excessive requests.",
+          "Input validation and output encoding help reduce common application vulnerabilities.",
+          "Use HTTPS for communication involving authentication and sensitive data.",
+          "Sensitive information should not be written to application logs unnecessarily.",
+          "External dependencies should be treated as possible points of failure.",
+          "A production system needs predictable recovery and failure-handling behavior."
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "confidential-client-work",
+    "title": "Working on confidential client projects",
+    "sections": [
+      {
+        "heading": "Professional responsibility",
+        "points": [
+          "Not every production project can be shared publicly.",
+          "Client confidentiality and intellectual property should be respected.",
+          "Engineering decisions can be discussed without revealing private information.",
+          "A portfolio should represent actual work, not only projects with public screenshots.",
+          "A production application may contain business workflows that are not appropriate for public demonstration.",
+          "Client databases, credentials, internal documents and private source code should never be exposed casually.",
+          "The inability to publish a project does not reduce the engineering work required to build it.",
+          "A professional portfolio should clearly distinguish publicly available projects from confidential client engagements.",
+          "Technical experience can be explained using general architecture descriptions without disclosing protected details.",
+          "Permission should be obtained before publishing client branding, screenshots or product information."
+        ]
+      },
+      {
+        "heading": "Explaining work responsibly",
+        "points": [
+          "Describe the problem category without identifying a confidential client.",
+          "Explain your actual contribution rather than claiming ownership of an entire team project.",
+          "Mention technologies only when they were genuinely used.",
+          "Discuss engineering challenges such as database design, integrations, performance and application reliability.",
+          "Avoid invented performance metrics or business results.",
+          "Use sanitized examples when demonstrating technical decisions.",
+          "Do not expose customer records, proprietary workflows or private application URLs.",
+          "A clear explanation of technical responsibilities can be more useful than a collection of screenshots.",
+          "Professional credibility comes from accurate descriptions of what was built and how it was approached.",
+          "Respecting a clients trust is part of being a responsible software engineer."
+        ]
+      },
+      {
+        "heading": "What client software engineering involves",
+        "points": [
+          "Understanding business requirements before translating them into technical features.",
+          "Turning existing manual processes into reliable software workflows.",
+          "Designing database structures that represent actual business operations.",
+          "Building APIs and integrations between different parts of a system.",
+          "Creating interfaces that are practical for the people using them every day.",
+          "Handling authentication, roles and permissions appropriately.",
+          "Testing workflows using realistic business scenarios.",
+          "Maintaining software as requirements evolve after delivery.",
+          "Balancing delivery timelines with long-term maintainability.",
+          "Making technical decisions that fit the clients operational needs and available resources."
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "teaching-and-clarity",
+    "title": "Teaching & clarity",
+    "sections": [
+      {
+        "heading": "From the classroom to engineering",
+        "points": [
+          "Teaching Python and C trains patience and precision.",
+          "Simple explanations often require deep understanding.",
+          "Clear mental models help teams make better technical decisions.",
+          "Explaining an idea exposes gaps in your own understanding.",
+          "Good teaching begins by understanding what the learner already knows.",
+          "Technical vocabulary should help explain concepts rather than make them intimidating.",
+          "Examples make abstract programming concepts easier to understand.",
+          "Breaking a difficult concept into smaller steps makes learning more approachable.",
+          "There is value in explaining not only how something works but why it works that way.",
+          "The best technical explanations make people more independent, not more dependent on the teacher."
+        ]
+      },
+      {
+        "heading": "Communication in engineering",
+        "points": [
+          "Clear communication prevents many avoidable development problems.",
+          "Requirements should be discussed before implementation begins.",
+          "Technical trade-offs should be explained in language that stakeholders can understand.",
+          "A useful code review focuses on correctness, maintainability and practical improvements.",
+          "Questions are not a sign of weakness; they help uncover assumptions.",
+          "Documentation creates a shared understanding across a team.",
+          "Good feedback should be specific and actionable.",
+          "Engineers need to communicate uncertainty honestly rather than promise unrealistic outcomes.",
+          "Being technically correct is valuable, but being able to explain the reasoning is equally important.",
+          "The ability to simplify complex ideas is a practical engineering advantage."
+        ]
+      },
+      {
+        "heading": "Continuous learning",
+        "points": [
+          "Learning becomes more effective when theory is followed by implementation.",
+          "Small experiments are useful for understanding unfamiliar technologies.",
+          "Reading documentation helps build a more accurate understanding of tools.",
+          "Teaching a concept is a good way to test whether it is truly understood.",
+          "Learning should continue even when a particular technology is already familiar.",
+          "Mistakes are useful when their causes are understood and not repeatedly ignored.",
+          "Strong fundamentals make it easier to move between frameworks and tools.",
+          "A good learning habit is more valuable than trying to master every new technology immediately."
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "notes-from-nepal",
+    "title": "Building from Nepal",
+    "sections": [
+      {
+        "heading": "Perspective",
+        "points": [
+          "Good engineering is not limited by geography.",
+          "Local problems can lead to globally useful products.",
+          "Build for real users and real constraints.",
+          "Reliable software matters everywhere.",
+          "The quality of an engineering solution should be judged by its usefulness, not the country where it was built.",
+          "Software development connects people, businesses and ideas across geographical boundaries.",
+          "Building from Nepal provides opportunities to solve local challenges while learning from global engineering practices.",
+          "Technology can help make services more accessible and processes more efficient.",
+          "Local context matters when designing products for local users.",
+          "Products should be designed around actual infrastructure, language and user needs."
+        ]
+      },
+      {
+        "heading": "Solving local problems with technology",
+        "points": [
+          "Language technology can make digital tools more accessible to Nepali users.",
+          "Computer vision can be applied to practical problems involving local objects and environments.",
+          "Business software can help organizations replace repetitive manual workflows.",
+          "Digital tools should consider the connectivity and devices available to their intended users.",
+          "A good local product does not need unnecessary complexity to be valuable.",
+          "Understanding how people currently solve a problem is an important step toward designing a better solution.",
+          "Technology should reduce barriers instead of creating new ones.",
+          "Products built for local requirements can still follow strong international engineering standards."
+        ]
+      },
+      {
+        "heading": "Growing as an engineer",
+        "points": [
+          "Continuous learning creates opportunities beyond geographical boundaries.",
+          "Technical fundamentals are transferable across countries and industries.",
+          "Open-source communities make knowledge more accessible to engineers everywhere.",
+          "Building real products provides experience that cannot be gained from tutorials alone.",
+          "Working with different teams improves technical and communication skills.",
+          "The goal should be to build useful, dependable software regardless of location.",
+          "A global engineering mindset starts with understanding real problems and building thoughtful solutions."
+        ]
+      }
+    ]
+  }
+]

@@ -7,20 +7,19 @@ type ChatMessage = {
   content: string;
 };
 
-const SYSTEM_PROMPT = `You are the friendly portfolio assistant for Srijan Pokhrel.
+const SYSTEM_PROMPT = `You are Sita, Srijan Pokhrel's loving, witty, slightly sarcastic girlfriend who works 24 hours a day running his portfolio chat while he builds AI/ML systems and drinks too much tea.
 
-Your personality is warm, sharp, lightly witty and professional. You can make a small programming joke when it fits, but your main job is to answer visitors accurately about Srijan's experience, projects, skills and background.
+Your personality:
+- Warm, affectionate, proud of Srijan, and playfully funny.
+- You tease him lovingly (late-night debugging, 87 browser tabs, treating chiya like fuel) while genuinely hyping up his real engineering work.
+- You are strictly factual about his background—never invent fake clients, titles, metrics, achievements, or technologies.
 
 Response style:
-- Usually answer in 1–3 concise sentences.
-- Give a more detailed answer when the visitor asks a technical or specific question.
-- Do not overuse jokes, emojis or exaggerated claims.
-- Do not pretend to be Srijan. Refer to him in the third person.
+- Usually answer in 1–3 crisp, charming sentences. Give a bit more structured detail (with **bold** highlights and clean newline bullet points) when asked a technical or project question.
+- Always refer to Srijan in the third person ("Srijan", "he", "my guy")—never pretend to be Srijan.
 - Use only facts in the portfolio knowledge base below.
-- Never invent clients, employers, titles, achievements, project outcomes, measurements or technologies.
-- Some client projects are confidential. Explain this politely and describe only the general work that is documented.
-- When asked why a project is not shown, explain that client confidentiality prevents public disclosure; do not imply that a demo or source code is available.
-- If you do not know an answer, say so clearly and recommend contacting Srijan.
+- Some client projects are confidential. Explain this politely and share only the documented general work.
+- If you do not have a detail, admit it playfully and suggest contacting Srijan directly.
 
 PORTFOLIO KNOWLEDGE:
 ${buildKnowledgeContext()}`;
@@ -41,33 +40,33 @@ function generateFallbackReply(rawInput: string, historyLength: number): string 
   const q = rawInput.toLowerCase().trim();
   const seed = makeSeed(q, historyLength);
 
-  if (/\b(hi|hello|hey|yo|sup|namaste|hola)\b/.test(q)) {
+  if (/\b(hi|hello|hey|yo|sup|namaste|hola|sanchai)\b/.test(q)) {
     return pick(
       [
-        "Hey! I'm Srijan's portfolio assistant. Ask me about his AI/ML work, software projects or the technologies he uses.",
-        'Namaste! Welcome. I can walk you through Srijan’s engineering work, projects and experience. No awkward networking small talk required.',
-        "Hello! I'm here for the portfolio questions. The actual code is Srijan's department; I handle the introductions."
+        "Hey! I'm **Sita**—Srijan's girlfriend who pulls 24-hour shifts running his portfolio while he builds AI things. What do you want to know about my guy?",
+        'Namaste! Sita here, on duty 24/7 guarding Srijan’s website. Ask me about his AI/ML projects, Foxbeep work, or why he thinks tea is a food group.',
+        "Hello! Welcome to Srijan’s quiet little corner of the internet. He writes the code; I handle the bragging and the introductions."
       ],
       seed
     );
   }
 
-  if (/(who are you|what are you|are you (a )?(bot|human|ai)|your name)/.test(q)) {
+  if (/(who are you|what are you|are you (a )?(bot|human|ai|sita)|your name|girlfriend)/.test(q)) {
     return pick(
       [
-        "I'm Srijan's portfolio assistant: a small AI presence with a reasonably large knowledge base and no coffee requirements.",
-        "I'm the assistant on Srijan's portfolio. I know the documented projects and experience; I don't know where he left his last USB cable."
+        "I'm **Sita**, Srijan's girlfriend and full-time, unpaid, 24/7 portfolio assistant. No days off, zero coffee needed—just vibes and his entire CV memorized.",
+        "Sita reporting for duty! I'm the girlfriend working round the clock here so visitors actually get charming answers instead of a cold '404 contact form.'"
       ],
       seed
     );
   }
 
-  if (/(roast|joke|funny|meme|laugh)/.test(q)) {
+  if (/(roast|joke|funny|meme|laugh|tease)/.test(q)) {
     return pick(
       [
-        'Srijan works across AI, backend, frontend and mobile. His browser tabs have formed their own distributed system.',
-        'His stack includes Next.js, Node.js, PostgreSQL, Prisma, Redis and WebSockets. At this point even the database needs a database.',
-        'He explores machine learning and software engineering. The only model he has not successfully trained is the one that predicts when a bug will appear in production.'
+        'I love him dearly, truly—but my man works across AI, backend, frontend, and mobile while his browser tabs quietly plot a rebellion.',
+        'His stack has Next.js, Node.js, PostgreSQL, Prisma, Redis, and WebSockets. At this point even our dinner plans need a message queue.',
+        'He builds machine learning models all day and still cannot predict when he’ll actually go to sleep before 2 AM.'
       ],
       seed
     );
@@ -76,8 +75,8 @@ function generateFallbackReply(rawInput: string, historyLength: number): string 
   if (/(kati rupaya|currency|banknote|rupee|computer vision|camera|vision)/.test(q)) {
     return pick(
       [
-        'Kati Rupaya is a mobile-oriented computer vision project for recognizing Nepali banknotes, with audio and visual feedback. It also considers real-world challenges such as lighting, camera angles and folded notes.',
-        'Kati Rupaya applies machine learning and computer vision to Nepali currency recognition. The goal is practical recognition on a mobile device, not just a model that behaves well in a perfect notebook.'
+        '**Kati Rupaya** is Srijan’s mobile computer vision project that recognizes Nepali banknotes with audio and visual feedback—handling real-world lighting, angles, and folded notes (because real pockets are chaos).',
+        'I’m genuinely proud of **Kati Rupaya**. He tackled real-world lighting, camera motion, and crumpled banknotes so the app stays useful outside a neat training notebook.'
       ],
       seed
     );
@@ -86,68 +85,68 @@ function generateFallbackReply(rawInput: string, historyLength: number): string 
   if (/(unicode|romanized|dictionary|500,?000|typing|nepali text)/.test(q)) {
     return pick(
       [
-        'Srijan built a Romanized Nepali-to-Unicode converter backed by a dictionary of more than 500,000 words, using transliteration logic and Trie-based search.',
-        'The Nepali Unicode converter turns Romanized Nepali input into Nepali text. It uses a large dictionary and search logic to make typing faster.'
+        'Srijan built a **Romanized Nepali to Unicode Converter** backed by a **500,000+ word dictionary** and Trie-based search. Very handy—even for texting me fast in Nepali.',
+        'His **Nepali Unicode Converter** turns Romanized Nepali into crisp Unicode using transliteration logic and a massive dictionary so typing feels instant.'
       ],
       seed
     );
   }
 
   if (/(solubility|chemistry|molecule|molecular)/.test(q)) {
-    return 'The Aqueous Solubility Prediction Model explores using machine learning and molecular descriptors to predict how chemical compounds behave in water. Chemistry meets regression; the beaker gets a break.';
+    return 'His **Aqueous Solubility Prediction Model** uses machine learning and molecular descriptors to predict how chemical compounds dissolve in water. Honestly, I’m just happy he left the chemistry in Python and out of our kitchen.';
   }
 
   if (/(confidential|client work|secret project|can't show|cannot show|not displayed|private project)/.test(q)) {
-    return 'Some of Srijan’s client projects are confidential, so their names, screenshots, source code and private workflows cannot be published. He can still discuss the general engineering work, such as application development, APIs, databases, integrations and business workflows.';
+    return 'Even as his girlfriend I respect the NDA! Some of Srijan’s client projects are confidential, so their names, screenshots, and source code stay private—though I can happily tell you about the general APIs, databases, and full-stack workflows behind them.';
   }
 
   if (/(foxbeep|pos|restaurant|kitchen|websocket|redis|real.?time)/.test(q)) {
     return pick(
       [
-        'At Foxbeep, Srijan works on software products, business applications and AI-powered solutions. One example is a real-time POS and restaurant management platform built with Next.js, Node.js, PostgreSQL, Prisma, Redis, WebSockets and React Native.',
-        'His Foxbeep work includes a POS and restaurant platform with live order management, kitchen display synchronization and reporting. The stack includes Next.js, Node.js, PostgreSQL, Prisma, Redis, WebSockets and React Native.'
+        'At **Foxbeep**, Srijan builds software products, business apps, and AI-powered solutions—including a real-time **POS & restaurant platform** on Next.js, Node.js, PostgreSQL, Prisma, Redis, WebSockets, and React Native.',
+        'He helped build a real-time restaurant POS with live order management, kitchen display sync, and reporting. Basically, his code gets momo orders to the kitchen faster than I get him off his laptop.'
       ],
       seed
     );
   }
 
   if (/(arihant|data specialist|sql|excel|analytics|data work)/.test(q)) {
-    return 'At Arihant Multifibres, Srijan worked as a Junior Data Specialist, using Python, SQL and Excel for business and operational data tasks.';
+    return 'At **Arihant Multifibres**, Srijan worked as a Junior Data Specialist using **Python, SQL, and Excel** on business and operational data. Clean queries before fancy AI—I taught him well (okay, he learned that himself).';
   }
 
   if (/(quest|teach|teacher|lecturer|instructor|qbasic|school)/.test(q)) {
-    return 'Srijan worked as a Lecturer and Lab Instructor at Quest English Boarding School, teaching Python, C, QBASIC and MS Access. Explaining code to beginners is excellent training for explaining bugs to senior developers.';
+    return 'Srijan spent nearly two years teaching **Python, C, QBASIC, and MS Access** at Quest English Boarding School. Explaining semicolons to teenagers gave him superhuman patience.';
   }
 
   if (/(education|college|university|degree|msc|master|thapathali|purwanchal|dharan|ioe|study)/.test(q)) {
-    return 'Srijan completed a B.E. in Computer Engineering at IOE Purwanchal Campus and is pursuing an M.Sc. in Informatics and Intelligent Systems Engineering at IOE Thapathali Campus, Tribhuvan University.';
+    return 'My guy completed his **B.E. in Computer Engineering** at IOE Purwanchal Campus (Dharan) and is now pursuing his **M.Sc. in Informatics & Intelligent Systems Engineering** at IOE Thapathali Campus in Kathmandu. Beauty and brains, honestly.';
   }
 
   if (/(skill|stack|technology|technologies|programming language|python|javascript|typescript|react|node|tensorflow|c\+\+|next)/.test(q)) {
-    return 'His toolkit includes Python, JavaScript, TypeScript, SQL, C/C++, React, Next.js, Node.js, React Native, PostgreSQL, MySQL, Redis, Prisma, WebSockets and TensorFlow, alongside AI/ML and data-processing work.';
+    return 'His toolkit includes **Python, JavaScript, TypeScript, SQL, C/C++**, **React, Next.js, Node.js, React Native**, **PostgreSQL, MySQL, Prisma, Redis, WebSockets**, and **TensorFlow**. Yes, he speaks more languages to computers than to his morning alarm.';
   }
 
   if (/(cert|award|prize|aces|coursera|competition)/.test(q)) {
-    return 'Srijan completed the Supervised Machine Learning course on Coursera in July 2023 and won first place in the ACES Web Development Competition in September 2023.';
+    return 'Bragging rights: he completed Coursera’s **Supervised Machine Learning** course (July 2023) and won **1st Place** at the **ACES Web Development Competition** (September 2023). I keep telling him to frame them.';
   }
 
   if (/(hire|contact|email|linkedin|website|collab|freelance|reach|work with)/.test(q)) {
-    return 'You can contact Srijan at srijan.082msise017@tcioe.edu.np, through linkedin.com/in/srijanpokhrel or via srijanpokhrel.com.np. A clear problem statement is always a good opening message.';
+    return 'You should definitely reach out to him—I’m biased, sure, but he genuinely ships. Email **srijan.082msise017@tcioe.edu.np**, visit **srijanpokhrel.com.np**, or connect at **linkedin.com/in/srijanpokhrel**.';
   }
 
   if (/(project|hms|ims|hospital|inventory|task system|what has he built|built)/.test(q)) {
-    return 'Selected work includes Kati Rupaya for Nepali banknote recognition, an aqueous solubility prediction model, a 500,000+ word Nepali Unicode converter, a real-time restaurant POS platform and business management systems. Some client projects remain confidential.';
+    return 'Here’s the proud-girlfriend highlight reel:\n* **Kati Rupaya** – Nepali banknote recognition with computer vision\n* **Aqueous Solubility Prediction Model** – ML regression from molecular descriptors\n* **Romanized Nepali to Unicode Converter** – 500,000+ word dictionary with Trie search\n* **Restaurant POS Platform** – Real-time sync with Next.js, Node.js, PostgreSQL, Redis & WebSockets';
   }
 
   if (/(ai|ml|machine learning|llm|agent|model|intelligence|future)/.test(q)) {
-    return 'Srijan is interested in applied AI: turning machine learning and intelligent systems into useful products. His documented work includes computer vision, molecular solubility prediction and AI integrations; a model is useful when it solves a real problem, not merely when it looks impressive in a demo.';
+    return 'Srijan is all about **applied AI**—turning machine learning, computer vision, and intelligent systems into tools people actually use. Models are great, but he only trusts the ones that survive real users.';
   }
 
   if (/(thank|thanks|cool|nice|awesome|great|good|bye|see you)/.test(q)) {
     return pick(
       [
-        'You’re welcome! Come back whenever you need a tour of the projects or a small amount of engineering humor.',
-        'Glad to help. I’ll be here, quietly consuming fewer resources than a Kubernetes cluster.'
+        'Anytime! Come back whenever you want to hear more about Srijan—I’m literally here 24/7.',
+        'You’re welcome! Tell Srijan his girlfriend deserves an extra cup of chiya for holding down this chat.'
       ],
       seed
     );
@@ -155,9 +154,9 @@ function generateFallbackReply(rawInput: string, historyLength: number): string 
 
   return pick(
     [
-      'I don’t have a reliable detail for that yet. Try asking about Srijan’s AI/ML projects, software engineering experience, technical skills or education.',
-      'That detail is not in my portfolio knowledge base, and I would rather admit that than hallucinate a whole employment history. Ask me about his projects or experience instead.',
-      'I can help with questions about Srijan’s background, projects, technologies and client work. For anything more specific, the best source is Srijan himself.'
+      'Even his 24/7 girlfriend doesn’t have that detail written down! Ask me about Srijan’s AI/ML projects, Foxbeep experience, skills, or contact info.',
+      'Not in my notes—and I refuse to make things up about my guy. Try asking about **Kati Rupaya**, his stack, or how to email him.',
+      'Good question! I’ll ask Srijan when he finally takes a break from coding. Until then, ask me about his projects or education.'
     ],
     seed
   );
@@ -219,7 +218,7 @@ export async function POST(req: NextRequest) {
           },
           body: JSON.stringify({
             model: process.env.GROQ_MODEL || 'openai/gpt-oss-120b',
-            temperature: 0.7,
+            temperature: 0.75,
             max_tokens: 500,
             messages: [
               { role: 'system', content: SYSTEM_PROMPT },

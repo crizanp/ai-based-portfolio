@@ -7,7 +7,7 @@ type Message = {
   content: string;
 };
 
-const QUICK_PROMPTS = ['Roast his stack', 'Kati Rupaya?', 'Why hire him?'];
+const QUICK_PROMPTS = ['Who is Sita?', 'Roast Srijan', 'Why hire him?'];
 
 function renderInline(text: string): ReactNode[] {
   const tokenRegex =
@@ -190,9 +190,9 @@ export default function GrokChat() {
         <div className="chat-panel">
           <div className="chat-header">
             <div className="chat-title-wrap">
-              <span className="chat-title">Ask Srijan’s Bot</span>
+              <span className="chat-title">Sita</span>
               <span className="chat-mode">
-                {mode === 'groq' ? 'groq · live' : 'free · witty'}
+                {mode === 'groq' ? '24/7 · groq live' : '24/7 · free'}
               </span>
             </div>
             <div className="chat-header-actions">
@@ -220,8 +220,9 @@ export default function GrokChat() {
             {messages.length === 0 ? (
               <div className="chat-empty">
                 <p>
-                  Ask anything about Srijan, his AI work, Foxbeep, or tell me to
-                  roast his stack.
+                  Hi, I’m <strong>Sita</strong>—Srijan’s girlfriend working 24/7
+                  on his portfolio. Ask me about his AI/ML projects, Foxbeep, or
+                  tell me to roast him.
                 </p>
                 <div className="chat-prompts">
                   {QUICK_PROMPTS.map((prompt) => (
@@ -282,8 +283,8 @@ export default function GrokChat() {
           value={input}
           onFocus={() => setOpen(true)}
           onChange={(e) => setInput(e.target.value)}
-          placeholder="Ask anything about Srijan…"
-          aria-label="Message Srijan's chatbot"
+          placeholder="Ask Sita about Srijan…"
+          aria-label="Message Sita, Srijan's portfolio assistant"
           maxLength={500}
         />
         <button
