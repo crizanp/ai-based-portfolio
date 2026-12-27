@@ -269,6 +269,14 @@ export default function Home() {
               <a href="mailto:srijan.082msise017@tcioe.edu.np">
                 Email
               </a>
+
+              <a
+                href="https://calendly.com/srijan-082msise017-tcioe/30min"
+                target="_blank"
+                rel="noreferrer"
+              >
+                Book a call
+              </a>
             </div>
 
             <span>Kathmandu, Nepal</span>

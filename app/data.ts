@@ -41,6 +41,7 @@ export const profileKnowledge = {
   website: 'https://www.srijanpokhrel.com.np',
   linkedin: 'https://www.linkedin.com/in/srijanpokhrel',
   email: 'srijan.082msise017@tcioe.edu.np',
+  calendly: 'https://calendly.com/srijan-082msise017-tcioe/30min',
 
   introduction:
     'Srijan Pokhrel is an AI/ML Engineer and Software Engineer in Kathmandu, pursuing an M.Sc. in Informatics and Intelligent Systems Engineering. His current work focuses on AI, software and automation.',
@@ -253,6 +254,11 @@ export const frequentlyAskedQuestions = [
     question: 'How can I contact Srijan?',
     answer:
       'Email srijan.082msise017@tcioe.edu.np, visit srijanpokhrel.com.np or connect at linkedin.com/in/srijanpokhrel.'
+  },
+  {
+    question: 'Is Srijan open to work?',
+    answer:
+      'Yes! He is currently working as an AI/Software Engineer and CTO at Foxbeep, and he can manage time for the right opportunity or collaboration. Please email srijan.082msise017@tcioe.edu.np (he will reply within 1 hour) or book a 30-minute meeting at https://calendly.com/srijan-082msise017-tcioe/30min.'
   }
 ];
 
@@ -305,6 +311,7 @@ Location: ${profileKnowledge.location}
 Website: ${profileKnowledge.website}
 LinkedIn: ${profileKnowledge.linkedin}
 Email: ${profileKnowledge.email}
+Calendly (30-min meeting): ${profileKnowledge.calendly}
 
 INTRODUCTION
 ${profileKnowledge.introduction}

@@ -130,8 +130,8 @@ function generateFallbackReply(rawInput: string, historyLength: number): string 
     return 'Bragging rights: he completed Coursera’s **Supervised Machine Learning** course (July 2023) and won **1st Place** at the **ACES Web Development Competition** (September 2023). I keep telling him to frame them.';
   }
 
-  if (/(hire|contact|email|linkedin|website|collab|freelance|reach|work with)/.test(q)) {
-    return 'You should definitely reach out to him—I’m biased, sure, but he genuinely ships. Email **srijan.082msise017@tcioe.edu.np**, visit **srijanpokhrel.com.np**, or connect at **linkedin.com/in/srijanpokhrel**.';
+  if (/(open to work|available|availability|book|meeting|calendly|schedule|hire|contact|email|linkedin|website|collab|freelance|reach|work with)/.test(q)) {
+    return 'Yes! He is currently working as an **AI / Software Engineer and CTO at Foxbeep**, and he can manage time for the right opportunity. Please email **srijan.082msise017@tcioe.edu.np** (he will mail you back within **1 hour**) or book a 30-minute meeting at https://calendly.com/srijan-082msise017-tcioe/30min';
   }
 
   if (/(project|hms|ims|hospital|inventory|task system|what has he built|built)/.test(q)) {

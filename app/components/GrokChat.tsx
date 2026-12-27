@@ -7,7 +7,12 @@ type Message = {
   content: string;
 };
 
-const QUICK_PROMPTS = ['His AI work?', 'His M.Sc.?', 'Roast him, politely'];
+const QUICK_PROMPTS = [
+  'His AI work?',
+  'His Study?',
+  'Open to work?',
+  'Roast him, politely',
+];
 
 function renderInline(text: string): ReactNode[] {
   const tokenRegex =
