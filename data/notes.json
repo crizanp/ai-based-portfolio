@@ -2,6 +2,7 @@
   {
     "slug": "things-i-believe",
     "title": "Things I believe",
+    "summary": "Useful, simple and reliable solutions matter more than flashy technology. Good engineering starts with the real problem, stays understandable and improves through learning and shipping.",
     "sections": [
       {
         "heading": "Building useful technology",
@@ -56,6 +57,7 @@
   {
     "slug": "understanding-ai",
     "title": "Understanding AI",
+    "summary": "AI is more than a model or a demo. Reliable applications need good data, validation, sensible fallbacks, clear user experiences and responsible handling of uncertainty.",
     "sections": [
       {
         "heading": "AI beyond the demo",
@@ -125,6 +127,7 @@
   {
     "slug": "applied-ml-vision",
     "title": "Applied ML & computer vision",
+    "summary": "Computer vision systems must handle real lighting, angles, movement and imperfect images. A successful project needs a diverse dataset, careful evaluation and a usable application around the model.",
     "sections": [
       {
         "heading": "Lessons from Kati Rupaya",
@@ -175,6 +178,7 @@
   {
     "slug": "shipping-ai-products",
     "title": "Shipping AI products",
+    "summary": "Production AI starts with a real workflow problem, not a trendy model. It needs monitoring, validation, fallbacks, predictable performance and measures that reflect actual user value.",
     "sections": [
       {
         "heading": "From model to product",
@@ -226,6 +230,7 @@
   {
     "slug": "data-before-models",
     "title": "Data before models",
+    "summary": "Reliable results begin with clean, complete and clearly defined data. Validate sources and workflows first, because a more advanced model cannot repair bad information.",
     "sections": [
       {
         "heading": "What working with data taught me",
@@ -281,6 +286,7 @@
   {
     "slug": "full-stack-systems",
     "title": "Full-stack systems",
+    "summary": "Strong applications connect the interface, API, database and infrastructure as one system. Each layer should have a clear responsibility and support maintainable, predictable behavior.",
     "sections": [
       {
         "heading": "Production engineering",
@@ -345,6 +351,7 @@
   {
     "slug": "api-backend-craft",
     "title": "API & backend craft",
+    "summary": "Good APIs are consistent, validated and explicit about success and failure. A strong backend also handles security, timeouts, data integrity and practical operational concerns.",
     "sections": [
       {
         "heading": "Interfaces that last",
@@ -398,6 +405,7 @@
   {
     "slug": "confidential-client-work",
     "title": "Working on confidential client projects",
+    "summary": "Some valuable engineering work cannot be shown publicly. Describe it honestly through its general responsibilities, architecture and technologies while protecting client details.",
     "sections": [
       {
         "heading": "Professional responsibility",
@@ -449,6 +457,7 @@
   {
     "slug": "teaching-and-clarity",
     "title": "Teaching & clarity",
+    "summary": "Teaching and engineering both depend on clear explanations. Break complex ideas into simple steps, use practical examples and adapt the explanation until the idea becomes understandable.",
     "sections": [
       {
         "heading": "From the classroom to engineering",
@@ -498,6 +507,7 @@
   {
     "slug": "notes-from-nepal",
     "title": "Building from Nepal",
+    "summary": "Building from Nepal means working with local context and global technology. Curiosity, consistent learning and practical delivery can turn ideas into useful software from anywhere.",
     "sections": [
       {
         "heading": "Perspective",

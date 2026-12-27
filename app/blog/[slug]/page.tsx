@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { blogs } from '../../data';
+import PostSummary from '../../components/PostSummary';
 
 export function generateStaticParams() {
   return blogs.map((post) => ({ slug: post.slug }));
@@ -19,6 +20,12 @@ export default function BlogPage({ params }: { params: { slug: string } }) {
       <p className="article-byline">
         {post.date} · Srijan Pokhrel
       </p>
+
+      <aside className="post-summary" aria-label="Simple summary">
+        <span className="post-summary-label">In short</span>
+        <p>{post.summary}</p>
+        <PostSummary title={post.title} summary={post.summary} />
+      </aside>
 
       <div className="article-body">
         {post.paragraphs.map((p) => (

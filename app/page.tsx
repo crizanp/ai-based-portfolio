@@ -3,30 +3,19 @@
 
 import Link from 'next/link';
 import { useState } from 'react';
-import { blogs, notes } from './data';
+import { blogs, notes, projects } from './data';
 
-const selectedWork = [
-  {
-    title: 'Kati Rupaya — Nepali Currency Recognition',
-    meta: 'Computer Vision · Machine Learning',
-  },
-  {
-    title: 'Foxbeep — AI-Powered Software & POS Platform',
-    meta: 'CTO · Next.js · Node.js · Redis',
-  },
-  {
-    title: 'Solubility Prediction Model',
-    meta: 'Machine Learning · Research',
-  },
-  {
-    title: 'Romanized Nepali to Unicode (500k+ words)',
-    meta: 'NLP · Search · Unicode',
-  },
-  {
-    title: 'HMS, IMS, College & Task Systems',
-    meta: 'Full-Stack · SaaS',
-  },
+const selectedWorkSlugs = [
+  'kati-rupaya',
+  'foxbeep',
+  'solubility-prediction',
+  'nepali-unicode-converter',
+  'business-management-systems',
 ];
+
+const selectedWork = selectedWorkSlugs
+  .map((slug) => projects.find((project) => project.slug === slug))
+  .filter((project): project is (typeof projects)[number] => Boolean(project));
 
 export default function Home() {
   const [bioMode, setBioMode] = useState<'default' | 'long'>('default');
@@ -234,14 +223,19 @@ export default function Home() {
 
             <ul className="blog-rows">
               {selectedWork.map((item) => (
-                <li key={item.title} className="work-row">
-                  <span className="blog-title">
-                    {item.title}
-                  </span>
+                <li key={item.slug}>
+                  <Link
+                    className="work-row"
+                    href={`/work/${item.slug}`}
+                  >
+                    <span className="blog-title">
+                      {item.title}
+                    </span>
 
-                  <span className="blog-date">
-                    {item.meta}
-                  </span>
+                    <span className="blog-date">
+                      {item.category}
+                    </span>
+                  </Link>
                 </li>
               ))}
             </ul>

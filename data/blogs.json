@@ -3,6 +3,7 @@
     "slug": "what-makes-ai-features-useful",
     "title": "What makes AI features actually useful in production?",
     "date": "February 2026",
+    "summary": "Useful AI products solve a real workflow problem, handle uncertain inputs and failures, and fit naturally into dependable software. Model accuracy matters, but reliability, cost and user value matter too.",
     "paragraphs": [
       "Artificial intelligence has made it surprisingly easy to build impressive demonstrations. With a few API calls and a carefully written prompt, an application can generate text, analyze information, recognize images and interact with users. However, there is a significant difference between building an AI demonstration and developing a feature that people can depend on in their everyday work. A demo only needs to prove that something is possible. A production feature needs to prove that it is useful, reliable and worth maintaining.",
       "I think one of the most common mistakes in AI projects is starting with the model instead of starting with the problem. A business does not necessarily need a chatbot, an autonomous agent or a complicated machine learning pipeline. Sometimes the actual problem is a repetitive task, a slow approval process, an inefficient search experience or information that is difficult to organize. Before choosing a model or an AI provider, it is important to understand the workflow, identify where users experience friction and determine whether intelligence can genuinely improve that process.",
@@ -18,6 +19,7 @@
     "slug": "realtime-pos-architecture",
     "title": "Designing a real-time POS & kitchen synchronization system",
     "date": "January 2026",
+    "summary": "A real-time restaurant system keeps orders, kitchen screens and reports consistent across devices. WebSockets add live updates, but database design, authorization and reconnection behavior are equally important.",
     "paragraphs": [
       "Restaurant management software has a very different set of challenges from a typical content-driven web application. In a restaurant, several people may interact with the same order at the same time. A waiter creates an order, the kitchen needs to see it, the order status changes as preparation progresses and management needs accurate information for reporting. Every part of the application depends on information being updated consistently. When one screen displays outdated information, it can affect the entire operation.",
       "I worked on a POS and restaurant management platform designed around these requirements. The application combines Next.js, Node.js, PostgreSQL, Prisma, Redis and WebSockets, alongside a React Native application. The system supports live order management, kitchen display synchronization and reporting. One of the interesting aspects of this project was thinking about the application as a connected system rather than a collection of independent screens. The frontend, backend, database and real-time communication layer all need to work together.",
@@ -34,6 +36,7 @@
     "slug": "building-kati-rupaya",
     "title": "Building Kati Rupaya: Nepali currency recognition with computer vision",
     "date": "October 2024",
+    "summary": "Kati Rupaya applies computer vision to Nepali banknote recognition. The project required realistic training images, mobile-friendly inference and clear visual or audio feedback for users.",
     "paragraphs": [
       "Computer vision becomes particularly interesting when it is applied to problems people encounter in everyday life. Instead of recognizing objects only in a controlled demonstration, an application can use image recognition to help someone understand information about the physical world. Kati Rupaya started with a practical question: could a mobile application use computer vision and machine learning to recognize Nepali banknotes and help users identify the currency they were holding?",
       "The idea sounds straightforward at first. A user points a mobile camera towards a banknote, an image is captured and a trained model attempts to identify it. But the actual problem is more complicated than recognizing a collection of clean images. Real banknotes are handled frequently, so they may be folded, worn, partially covered or photographed from unusual angles. Lighting conditions can change significantly between indoor and outdoor environments. An image captured with a mobile camera is also affected by focus, distance and movement.",
@@ -50,6 +53,7 @@
     "slug": "python-sql-to-production",
     "title": "Why reliable data matters before jumping into AI",
     "date": "September 2024",
+    "summary": "Good AI and analytics begin with trustworthy data. Python and SQL help inspect, clean and organize information, but source quality, definitions and validation still require careful engineering.",
     "paragraphs": [
       "Machine learning and artificial intelligence receive a lot of attention because of their ability to discover patterns, make predictions and automate certain tasks. It is tempting to approach every data-related problem by immediately selecting a model or experimenting with a new AI technique. However, working with business data reinforces a much more basic lesson: before trying to make data intelligent, it is important to understand whether the data itself is reliable.",
       "My experience working with Python, SQL and structured business information helped me appreciate the importance of data quality. Business information is often spread across different database tables, spreadsheets, reports and operational processes. Each source may represent a different part of the organization. Before extracting meaningful information, an engineer needs to understand how these sources relate to one another and what each field actually represents.",
@@ -66,6 +70,7 @@
     "slug": "solubility-prediction-model",
     "title": "Predicting aqueous solubility from molecular features",
     "date": "July 2023",
+    "summary": "This project uses molecular descriptors and regression techniques to estimate aqueous solubility. Careful data preparation, feature selection and validation are essential for a meaningful scientific prediction.",
     "paragraphs": [
       "Machine learning becomes particularly interesting when it is applied outside conventional software problems. One area where predictive modeling can be useful is computational chemistry. Chemical properties are influenced by molecular structure and other characteristics that can be represented through numerical features. Instead of relying entirely on repeated experimental measurements, machine learning can explore relationships between these features and known chemical properties. My aqueous solubility prediction project explored this idea by using molecular descriptors as inputs for a regression problem.",
       "Aqueous solubility describes how much of a substance can dissolve in water under specified conditions. It is an important property in several scientific and industrial contexts, and estimating it can involve complex interactions between molecular characteristics and environmental conditions. For a machine learning task, the problem needs to be represented in a structured format. Molecular information is transformed into numerical descriptors that can be used by an algorithm to learn relationships between chemical features and solubility values.",
@@ -82,6 +87,7 @@
     "slug": "confidential-client-software",
     "title": "The engineering work you will not always see in a portfolio",
     "date": "December 2026",
+    "summary": "Many useful software projects remain private for security or client reasons. Portfolios can still explain the engineering scope, responsibilities and technologies without exposing confidential details.",
     "paragraphs": [
       "A software engineering portfolio usually contains screenshots, live demonstrations, public GitHub repositories and descriptions of completed projects. These are useful ways to communicate experience, but they do not represent every part of professional software development. A significant amount of engineering work happens behind products that cannot be displayed publicly. Client applications, internal management systems, commercial platforms and business automation tools may contain information that should not be shared outside the organization.",
       "The reasons for confidentiality can vary. A system might contain private business workflows, internal operational data, customer information, proprietary application logic or intellectual property that belongs to the client. Even when a product is technically interesting, publishing its source code or screenshots without permission may violate professional responsibilities. Respecting these boundaries is part of delivering software professionally, not an inconvenience to work around.",

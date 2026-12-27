@@ -331,6 +331,10 @@ a {
   color: var(--ink);
 }
 
+.work-row:hover .blog-title {
+  color: var(--ink);
+}
+
 .blog-date {
   font-family: var(--font-sans);
   font-size: 12.5px;
@@ -426,6 +430,78 @@ a {
 
 .article-body p {
   margin: 0 0 20px;
+}
+
+.project-status {
+  display: inline-block;
+  margin: -24px 0 28px;
+  padding: 5px 9px;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  font-family: var(--font-sans);
+  font-size: 11.5px;
+  color: var(--muted);
+}
+
+.project-technologies {
+  margin-top: 34px;
+}
+
+.project-technologies h2 {
+  margin: 0 0 14px;
+  font-family: var(--font-serif);
+  font-size: 19px;
+  color: var(--ink);
+}
+
+.project-coming-soon {
+  margin-top: 30px;
+  padding-top: 16px;
+  border-top: 1px solid var(--rule);
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+.post-summary {
+  margin: 0 0 32px;
+  padding: 16px 18px;
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--surface) 65%, transparent);
+}
+
+.post-summary-label {
+  display: block;
+  margin-bottom: 7px;
+  font-family: var(--font-sans);
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.post-summary p {
+  margin: 0 0 12px;
+  font-family: var(--font-serif);
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--prose);
+}
+
+.ai-summary-btn {
+  appearance: none;
+  border: 0;
+  padding: 0;
+  background: none;
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: var(--underline);
+  text-underline-offset: 3px;
+  cursor: pointer;
 }
 
 /* Minimal footer */

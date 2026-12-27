@@ -11,6 +11,7 @@ export type NoteSection = {
 export type NoteItem = {
   slug: string;
   title: string;
+  summary: string;
   sections: NoteSection[];
 };
 
@@ -18,6 +19,7 @@ export type BlogPost = {
   slug: string;
   title: string;
   date: string;
+  summary: string;
   paragraphs: string[];
 };
 
@@ -151,6 +153,17 @@ export const profileKnowledge = {
 } as const;
 
 export const projects: Project[] = [
+  {
+    slug: 'foxbeep',
+    title: 'Foxbeep — AI-Powered Software Platform',
+    category: 'AI · Automation · Full-Stack',
+    description:
+      'AI-powered software products and business automation built for practical, real-world workflows.',
+    contribution:
+      'Working on software products, AI integrations, automation workflows, full-stack development and backend architecture.',
+    technologies: ['Next.js', 'Node.js', 'PostgreSQL', 'Prisma', 'Redis', 'React Native'],
+    visibility: 'public'
+  },
   {
     slug: 'kati-rupaya',
     title: 'Kati Rupaya — Nepali Currency Recognition',
@@ -300,8 +313,12 @@ export function buildKnowledgeContext(): string {
     .map((item) => `Q: ${item.question}\nA: ${item.answer}`)
     .join('\n\n');
 
-  const noteTitles = notes.map((note) => note.title).join(', ');
-  const blogTitles = blogs.map((blog) => `${blog.title} (${blog.date})`).join('\n');
+  const noteTitles = notes
+    .map((note) => `${note.title}: ${note.summary}`)
+    .join('\n');
+  const blogTitles = blogs
+    .map((blog) => `${blog.title} (${blog.date}): ${blog.summary}`)
+    .join('\n');
 
   return `
 PORTFOLIO KNOWLEDGE BASE

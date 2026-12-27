@@ -43,6 +43,21 @@ function findKnowledgeBaseReply(
   const q = rawInput.toLowerCase().trim();
   const seed = makeSeed(q, historyLength);
 
+  if (/summarize this post in a simple way/i.test(rawInput)) {
+    const titleMatch = rawInput.match(/summarize this post in a simple way:\s*"([^"]+)"/i);
+    const keyPointsMatch = rawInput.match(/key points:\s*(.+)$/i);
+    const title = titleMatch?.[1];
+    const keyPoints = keyPointsMatch?.[1]?.trim();
+
+    if (title && keyPoints) {
+      return `**${title} — in simple terms**\n${keyPoints}`;
+    }
+
+    if (title) {
+      return `**${title} — in simple terms**\nThis post explains the topic clearly and focuses on practical, useful lessons rather than theory alone.`;
+    }
+  }
+
   if (/(summarize this image|about this image|this artwork|the image|this illustration|describe this image|swayambhu|pashupatinath|terai|himalayas|my beautiful nepal)/.test(q)) {
     return 'My beautiful Nepal! 🇳🇵❤️ From my favourite **Swayambhu** to **Pashupatinath**, from the mighty **Himalayas** to the green hills and beautiful **Terai**. Temples, mountains, greenery, and a whole lot of love. Proud to call this little paradise my home! 🏔️🌿';
   }
