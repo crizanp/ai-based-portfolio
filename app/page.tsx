@@ -24,7 +24,10 @@ export default function Home() {
     <main className="page">
       <div className="layout">
         <div className="content">
-          <h1 className="handle">@srijanpokhrel</h1>
+          <h1 className="handle">Srijan Pokhrel</h1>
+          <p className="home-specialty">
+            AI/ML Engineer &amp; Software Engineer in Nepal
+          </p>
 
           {/* Bio */}
           <section aria-label="Bio">

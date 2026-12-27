@@ -91,6 +91,13 @@ a {
   margin: 0 0 38px;
 }
 
+.home-specialty {
+  margin: -26px 0 34px;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  color: var(--muted);
+}
+
 /* Bio bar & subtle tabs */
 .bio-bar {
   display: flex;

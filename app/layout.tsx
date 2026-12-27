@@ -4,15 +4,69 @@ import SiteControls from './components/SiteControls';
 import './globals.css';
 
 export const metadata: Metadata = {
-  title: 'Srijan Pokhrel',
+  title: {
+    default: 'Srijan Pokhrel | AI/ML Engineer & Software Engineer in Nepal',
+    template: '%s | Srijan Pokhrel',
+  },
   description:
-    'Engineer and builder from Nepal. Notes, projects, and experiments by Srijan Pokhrel.',
+    'Srijan Pokhrel is an AI/ML Engineer and Software Engineer in Kathmandu, Nepal. Explore his work in machine learning, computer vision, NLP, AI automation, and full-stack software engineering.',
   metadataBase: new URL('https://srijanpokhrel.com.np'),
+  alternates: {
+    canonical: '/',
+  },
+  applicationName: 'Srijan Pokhrel Portfolio',
+  authors: [
+    {
+      name: 'Srijan Pokhrel',
+      url: 'https://srijanpokhrel.com.np',
+    },
+  ],
+  creator: 'Srijan Pokhrel',
+  publisher: 'Srijan Pokhrel',
+  keywords: [
+    'AI/ML Engineer in Nepal',
+    'AI Engineer Nepal',
+    'Machine Learning Engineer Nepal',
+    'Software Engineer Nepal',
+    'Software Developer Kathmandu',
+    'Artificial Intelligence Nepal',
+    'Machine Learning',
+    'Computer Vision',
+    'Natural Language Processing',
+    'AI automation',
+    'Full-stack software engineering',
+    'Python developer Nepal',
+    'Srijan Pokhrel',
+  ],
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      'max-image-preview': 'large',
+      'max-snippet': -1,
+      'max-video-preview': -1,
+    },
+  },
   openGraph: {
-    title: 'Srijan Pokhrel',
-    description:
-      'Engineer and builder from Nepal. Notes, projects, and experiments by Srijan Pokhrel.',
     type: 'website',
+    url: '/',
+    siteName: 'Srijan Pokhrel',
+    locale: 'en_NP',
+    title: 'Srijan Pokhrel | AI/ML Engineer & Software Engineer in Nepal',
+    description:
+      'AI/ML Engineer and Software Engineer in Kathmandu, Nepal, building practical machine learning, AI automation, and full-stack software.',
+    images: [
+      {
+        url: '/kathmandu-art-srijan.png',
+        alt: 'Kathmandu Valley artwork by Srijan Pokhrel',
+      },
+    ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    images: ['/kathmandu-art-srijan.png'],
   },
 };
 
@@ -34,6 +88,51 @@ export default function RootLayout({
         />
       </head>
       <body>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              '@context': 'https://schema.org',
+              '@graph': [
+                {
+                  '@type': 'Person',
+                  name: 'Srijan Pokhrel',
+                  url: 'https://srijanpokhrel.com.np',
+                  jobTitle: ['AI/ML Engineer', 'Software Engineer'],
+                  description:
+                    'AI/ML Engineer and Software Engineer based in Kathmandu, Nepal, working in machine learning, computer vision, natural language processing, AI automation, and full-stack software engineering.',
+                  address: {
+                    '@type': 'PostalAddress',
+                    addressLocality: 'Kathmandu',
+                    addressCountry: 'NP',
+                  },
+                  sameAs: [
+                    'https://www.linkedin.com/in/srijanpokhrel',
+                    'https://github.com/crizanp',
+                  ],
+                  knowsAbout: [
+                    'Artificial intelligence',
+                    'Machine learning',
+                    'Computer vision',
+                    'Natural language processing',
+                    'AI automation',
+                    'Full-stack software engineering',
+                    'Python',
+                    'TypeScript',
+                    'Next.js',
+                    'Node.js',
+                  ],
+                },
+                {
+                  '@type': 'WebSite',
+                  name: 'Srijan Pokhrel',
+                  url: 'https://srijanpokhrel.com.np',
+                  inLanguage: 'en',
+                },
+              ],
+            }).replace(/</g, '\\u003c'),
+          }}
+        />
         <SiteControls />
         <div className="viewport-shell">
           <div className="viewport-frame">

@@ -1,9 +1,41 @@
 import Link from 'next/link';
+import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { projects } from '../../data';
 
 export function generateStaticParams() {
   return projects.map((project) => ({ slug: project.slug }));
+}
+
+export function generateMetadata({
+  params,
+}: {
+  params: { slug: string };
+}): Metadata {
+  const project = projects.find((item) => item.slug === params.slug);
+  if (!project) return {};
+
+  const description = `${project.description} ${project.contribution}`;
+
+  return {
+    title: project.title,
+    description,
+    alternates: {
+      canonical: `/work/${project.slug}`,
+    },
+    openGraph: {
+      type: 'website',
+      title: project.title,
+      description,
+      url: `/work/${project.slug}`,
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: project.title,
+      description,
+      images: ['/kathmandu-art-srijan.png'],
+    },
+  };
 }
 
 export default function WorkPage({ params }: { params: { slug: string } }) {

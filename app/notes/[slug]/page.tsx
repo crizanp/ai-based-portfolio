@@ -1,10 +1,40 @@
 import Link from 'next/link';
+import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { notes } from '../../data';
 import PostSummary from '../../components/PostSummary';
 
 export function generateStaticParams() {
   return notes.map((note) => ({ slug: note.slug }));
+}
+
+export function generateMetadata({
+  params,
+}: {
+  params: { slug: string };
+}): Metadata {
+  const note = notes.find((item) => item.slug === params.slug);
+  if (!note) return {};
+
+  return {
+    title: `${note.title} — Notes`,
+    description: note.summary,
+    alternates: {
+      canonical: `/notes/${note.slug}`,
+    },
+    openGraph: {
+      type: 'article',
+      title: `${note.title} — Notes by Srijan Pokhrel`,
+      description: note.summary,
+      url: `/notes/${note.slug}`,
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: `${note.title} — Notes by Srijan Pokhrel`,
+      description: note.summary,
+      images: ['/kathmandu-art-srijan.png'],
+    },
+  };
 }
 
 export default function NotePage({ params }: { params: { slug: string } }) {
