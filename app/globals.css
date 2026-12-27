@@ -995,8 +995,42 @@ html[data-theme='light'] .chat-bar-closed {
   }
 
   .chat-dock {
-    width: calc(100vw - 20px);
+    width: min(440px, calc(100vw - 28px));
     bottom: max(12px, env(safe-area-inset-bottom));
+    gap: 7px;
+  }
+
+  .chat-panel {
+    max-height: min(310px, 48vh);
+    border-radius: 14px;
+  }
+
+  .chat-header {
+    padding: 8px 12px;
+  }
+
+  .chat-messages {
+    padding: 10px 12px;
+  }
+
+  .chat-bar {
+    width: 92%;
+    margin: 0 auto;
+    padding: 7px 8px 7px 13px;
+  }
+
+  .chat-bar-closed {
+    background: rgba(255, 255, 255, 0.58);
+    backdrop-filter: blur(18px) saturate(150%);
+    -webkit-backdrop-filter: blur(18px) saturate(150%);
+  }
+
+  .chat-bar-open {
+    background: rgba(26, 26, 25, 0.82);
+  }
+
+  html[data-theme='light'] .chat-bar-open {
+    background: rgba(250, 248, 243, 0.82);
   }
 
   .chat-bar input {
