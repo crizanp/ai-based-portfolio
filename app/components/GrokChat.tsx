@@ -105,7 +105,6 @@ export default function GrokChat() {
   const [open, setOpen] = useState(false);
   const [input, setInput] = useState('');
   const [loading, setLoading] = useState(false);
-  const [mode, setMode] = useState<'kb' | 'free' | 'live'>('kb');
   const [messages, setMessages] = useState<Message[]>([]);
   const dockRef = useRef<HTMLDivElement | null>(null);
   const scrollRef = useRef<HTMLDivElement | null>(null);
@@ -202,7 +201,6 @@ export default function GrokChat() {
 
       const data = (await res.json()) as {
         reply?: string;
-        mode?: 'kb' | 'free' | 'live';
         error?: string;
       };
 
@@ -212,8 +210,6 @@ export default function GrokChat() {
           setTimeout(resolve, minThinkingMs - elapsed)
         );
       }
-
-      if (data.mode) setMode(data.mode);
 
       setMessages((prev) => [
         ...prev,
@@ -270,13 +266,7 @@ export default function GrokChat() {
           <div className="chat-header">
             <div className="chat-title-wrap">
               <span className="chat-title">Sita</span>
-              <span className="chat-mode">
-                {mode === 'live'
-                  ? 'Live · Live'
-                  : mode === 'kb'
-                  ? 'Knowledge base'
-                  : 'Basic'}
-              </span>
+              <span className="chat-mode">Live</span>
             </div>
             <div className="chat-header-actions">
               {messages.length > 0 && (
@@ -367,7 +357,7 @@ export default function GrokChat() {
           value={input}
           onFocus={() => setOpen(true)}
           onChange={(e) => setInput(e.target.value)}
-          placeholder="Ask Sita about Srijan…"
+          placeholder="Ask Sita about Srijan"
           aria-label="Message Sita, Srijan's portfolio assistant"
           maxLength={500}
         />
