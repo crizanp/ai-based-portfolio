@@ -1,6 +1,6 @@
 'use client';
 
-import { FormEvent, useEffect, useRef, useState } from 'react';
+import { FormEvent, ReactNode, useEffect, useRef, useState } from 'react';
 
 type Message = {
   role: 'user' | 'assistant';
@@ -8,6 +8,93 @@ type Message = {
 };
 
 const QUICK_PROMPTS = ['Roast his stack', 'Kati Rupaya?', 'Why hire him?'];
+
+function renderInline(text: string): ReactNode[] {
+  const tokenRegex =
+    /(\*\*[^*]+\*\*|`[^`]+`|\*[^*\n]+\*|https?:\/\/[^\s)]+|[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,})/g;
+  const parts: ReactNode[] = [];
+  let lastIndex = 0;
+  let match: RegExpExecArray | null;
+
+  while ((match = tokenRegex.exec(text)) !== null) {
+    if (match.index > lastIndex) {
+      parts.push(text.slice(lastIndex, match.index));
+    }
+    const token = match[0];
+    const key = `${match.index}-${token}`;
+
+    if (token.startsWith('**') && token.endsWith('**')) {
+      parts.push(<strong key={key}>{token.slice(2, -2)}</strong>);
+    } else if (token.startsWith('`') && token.endsWith('`')) {
+      parts.push(<code key={key}>{token.slice(1, -1)}</code>);
+    } else if (token.startsWith('*') && token.endsWith('*')) {
+      parts.push(<em key={key}>{token.slice(1, -1)}</em>);
+    } else if (token.startsWith('http://') || token.startsWith('https://')) {
+      parts.push(
+        <a key={key} href={token} target="_blank" rel="noreferrer">
+          {token}
+        </a>
+      );
+    } else {
+      parts.push(
+        <a key={key} href={`mailto:${token}`}>
+          {token}
+        </a>
+      );
+    }
+    lastIndex = tokenRegex.lastIndex;
+  }
+
+  if (lastIndex < text.length) {
+    parts.push(text.slice(lastIndex));
+  }
+  return parts;
+}
+
+function formatBotMessage(content: string): ReactNode {
+  // Normalize inline " * **" bullets onto new lines so lists always render cleanly
+  const normalized = content
+    .replace(/\r\n/g, '\n')
+    .replace(/\s+\*\s+(?=\*\*)/g, '\n* ');
+
+  const lines = normalized.split('\n');
+  const blocks: ReactNode[] = [];
+  let bulletBuffer: string[] = [];
+
+  const flushBullets = (keyPrefix: string) => {
+    if (bulletBuffer.length === 0) return;
+    blocks.push(
+      <ul className="chat-bullets" key={`ul-${keyPrefix}`}>
+        {bulletBuffer.map((item, idx) => (
+          <li key={`li-${keyPrefix}-${idx}`}>
+            <span>{renderInline(item)}</span>
+          </li>
+        ))}
+      </ul>
+    );
+    bulletBuffer = [];
+  };
+
+  lines.forEach((rawLine, idx) => {
+    const line = rawLine.trim();
+    if (!line) {
+      flushBullets(`empty-${idx}`);
+      return;
+    }
+
+    const bulletMatch = line.match(/^(?:\*|-|•)\s+(.*)$/);
+    if (bulletMatch) {
+      bulletBuffer.push(bulletMatch[1]);
+      return;
+    }
+
+    flushBullets(`pre-${idx}`);
+    blocks.push(<p key={`p-${idx}`}>{renderInline(line)}</p>);
+  });
+
+  flushBullets('end');
+  return blocks;
+}
 
 export default function GrokChat() {
   const [open, setOpen] = useState(false);
@@ -159,7 +246,9 @@ export default function GrokChat() {
                       : 'chat-bubble chat-bubble-bot'
                   }
                 >
-                  {msg.content}
+                  {msg.role === 'assistant'
+                    ? formatBotMessage(msg.content)
+                    : msg.content}
                 </div>
               ))
             )}
