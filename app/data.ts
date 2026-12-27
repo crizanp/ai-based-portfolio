@@ -43,31 +43,29 @@ export const profileKnowledge = {
   email: 'srijan.082msise017@tcioe.edu.np',
 
   introduction:
-    'Srijan Pokhrel is an AI/ML Engineer and Software Engineer based in Kathmandu, Nepal. He builds intelligent applications, full-stack products, backend systems and practical software for real-world problems.',
+    'Srijan Pokhrel is an AI/ML Engineer and Software Engineer in Kathmandu, pursuing an M.Sc. in Informatics and Intelligent Systems Engineering. His current work focuses on AI, software and automation.',
 
   about: [
-    'His work spans artificial intelligence, machine learning and software engineering. He enjoys taking an idea from an initial problem statement to a working product, including its frontend, backend, data layer and integrations.',
-    'His experience includes production-oriented business applications, real-time platforms, mobile applications, data workflows, computer vision, NLP and machine learning projects.',
-    'He is comfortable learning unfamiliar technologies when a project requires them. His focus is understanding the problem, choosing a practical approach and delivering software that people can actually use.',
-    'Some professional projects are confidential client work. Their private details, source code, screenshots and business information are not published, but the engineering challenges and general technologies can be discussed.'
+    'His work spans artificial intelligence, machine learning and software engineering, from the initial problem to a working product.',
+    'His experience includes AI integrations, automation, business applications, mobile applications, data workflows, computer vision and NLP.',
+    'He learns new technologies as projects require them and focuses on practical, usable software.',
+    'Some client work is confidential. Private details are not published, but the general engineering can be discussed.'
   ],
 
-  personality:
-    'Curious, practical, experimental and enthusiastic about building things. He enjoys exploring new technologies and has a healthy respect for debugging problems that worked perfectly five minutes ago.',
+  personality: 'Curious, practical and experimental, with patience for debugging.',
 
   philosophy:
-    'Understand the problem, build the right solution, keep the system maintainable and ship something people can use.',
+    'Understand the problem, build the right solution, keep it maintainable and ship something people can use.',
 
   specialties: [
     'Artificial Intelligence and Machine Learning',
-    'Full-Stack Software Engineering',
-    'Backend and API Development',
-    'Real-Time Applications',
+    'AI Integration and Automation',
     'Computer Vision',
     'Natural Language Processing',
+    'Full-Stack Software Engineering',
+    'Backend and API Development',
     'Data Processing and SQL',
     'Mobile Application Development',
-    'AI Integration and Automation',
     'Software Architecture and Product Development'
   ],
 
@@ -108,22 +106,18 @@ export const profileKnowledge = {
       organization: 'Foxbeep',
       role: 'Software Engineering & AI Solutions',
       period: 'July 2025 – Present',
-      description:
-        'Working on software products, business applications, AI-powered solutions and digital technology projects.',
+      description: 'Currently working on software products and AI-powered automation.',
       highlights: [
-        'Developing full-stack applications and production software.',
-        'Building POS and restaurant management software.',
-        'Implementing backend services, APIs, databases and real-time communication.',
-        'Working on AI integrations, automation and product development.',
-        'Collaborating across product requirements, architecture and technical implementation.'
+        'Building AI integrations and automation workflows.',
+        'Developing full-stack applications and backend services.',
+        'Contributing to product requirements and architecture.'
       ]
     },
     {
       organization: 'Arihant Multifibres',
       role: 'Junior Data Specialist',
       period: 'May 2024 – September 2024',
-      description:
-        'Worked with business and operational data using Python, SQL and Excel.',
+      description: 'Worked with business and operational data using Python, SQL and Excel.',
       highlights: [
         'Processed and explored structured business data.',
         'Used SQL queries and spreadsheets for reporting and analysis.',
@@ -166,22 +160,14 @@ export const projects: Project[] = [
     visibility: 'public'
   },
   {
-    slug: 'restaurant-pos-platform',
-    title: 'Restaurant POS & Management Platform',
-    category: 'Full-Stack Engineering · Real-Time Systems',
+    slug: 'solubility-prediction',
+    title: 'Aqueous Solubility Prediction Model',
+    category: 'Machine Learning · Scientific Computing',
     description:
-      'A restaurant management and point-of-sale platform for handling orders, kitchen operations, reporting and daily restaurant workflows.',
+      'A machine learning project exploring the prediction of molecular aqueous solubility from molecular features and descriptors.',
     contribution:
-      'Worked across the web application, backend APIs, database layer and real-time communication with a React Native application. Features include live order management, kitchen display synchronization and reporting.',
-    technologies: [
-      'Next.js',
-      'Node.js',
-      'PostgreSQL',
-      'Prisma',
-      'Redis',
-      'WebSockets',
-      'React Native'
-    ],
+      'Worked on preparing structured model inputs from molecular descriptors and exploring regression-based prediction techniques.',
+    technologies: ['Python', 'Machine Learning', 'Data Preprocessing', 'Molecular Descriptors', 'Regression'],
     visibility: 'public'
   },
   {
@@ -193,17 +179,6 @@ export const projects: Project[] = [
     contribution:
       'Built the conversion experience using transliteration logic, dictionary data and Trie-based search to support fast Nepali typing.',
     technologies: ['JavaScript', 'React', 'Sanscript', 'Trie', 'JSON', 'Unicode'],
-    visibility: 'public'
-  },
-  {
-    slug: 'solubility-prediction',
-    title: 'Aqueous Solubility Prediction Model',
-    category: 'Machine Learning · Scientific Computing',
-    description:
-      'A machine learning project exploring the prediction of molecular aqueous solubility from molecular features and descriptors.',
-    contribution:
-      'Worked on preparing structured model inputs from molecular descriptors and exploring regression-based prediction techniques.',
-    technologies: ['Python', 'Machine Learning', 'Data Preprocessing', 'Molecular Descriptors', 'Regression'],
     visibility: 'public'
   },
   {
@@ -234,46 +209,50 @@ export const frequentlyAskedQuestions = [
   {
     question: 'Who is Srijan Pokhrel?',
     answer:
-      'Srijan Pokhrel is an AI/ML Engineer and Software Engineer based in Kathmandu, Nepal. His interests include artificial intelligence, machine learning, full-stack development, backend engineering and intelligent software systems.'
+      'Srijan Pokhrel is an AI/ML Engineer and Software Engineer in Kathmandu, pursuing an M.Sc. in Informatics and Intelligent Systems Engineering.'
   },
   {
     question: 'What does Srijan specialize in?',
-    answer:
-      'His main areas include AI and machine learning applications, full-stack software development, backend APIs, computer vision, NLP, database systems, real-time applications and mobile development.'
+    answer: 'AI and machine learning, AI automation, computer vision, NLP and software engineering.'
   },
   {
     question: 'What technologies does Srijan use?',
     answer:
-      'His toolkit includes Python, JavaScript, TypeScript, React, Next.js, Node.js, React Native, PostgreSQL, MySQL, Prisma, Redis, WebSockets and machine learning tools including TensorFlow.'
+      'Python, TensorFlow, JavaScript, TypeScript, React, Next.js, Node.js, React Native, PostgreSQL, MySQL, Prisma, Redis and WebSockets.'
+  },
+  {
+    question: 'What is Srijan doing currently?',
+    answer:
+      'He is studying for his M.Sc. and working on software and AI automation at Foxbeep.'
   },
   {
     question: 'Has Srijan built production software?',
     answer:
-      'Yes. His experience includes POS and restaurant management software, real-time order and kitchen synchronization, business management applications, mobile applications, APIs and customized client software.'
+      'Yes. His experience includes AI integrations, automation, business applications, mobile applications and APIs.'
   },
   {
     question: 'Why are some projects not displayed?',
     answer:
-      'Some projects were developed for clients and cannot be publicly displayed because of confidentiality and business requirements. Srijan can discuss the engineering challenges and technologies involved without exposing private client information.'
+      'They are client projects under confidentiality. The general engineering and technologies can still be discussed.'
   },
   {
     question: 'What AI and ML work has Srijan done?',
     answer:
-      'His projects include Nepali banknote recognition using computer vision, molecular solubility prediction using machine learning and language-related tools such as Romanized Nepali to Unicode conversion.'
+      'Nepali banknote recognition, molecular solubility prediction, Romanized Nepali to Unicode language tooling, and current AI automation work.'
   },
   {
     question: 'What is Srijan studying?',
     answer:
-      'He is pursuing an M.Sc. in Informatics and Intelligent Systems Engineering at IOE Thapathali Campus, Tribhuvan University.'
+      'An M.Sc. in Informatics and Intelligent Systems Engineering at IOE Thapathali Campus, Tribhuvan University.'
   },
   {
     question: 'Where is Srijan based?',
-    answer: 'Srijan is based in Kathmandu, Nepal.'
+    answer: 'Kathmandu, Nepal.'
   },
   {
     question: 'How can I contact Srijan?',
     answer:
-      'You can email Srijan at srijan.082msise017@tcioe.edu.np, visit srijanpokhrel.com.np or connect on LinkedIn at linkedin.com/in/srijanpokhrel.'
+      'Email srijan.082msise017@tcioe.edu.np, visit srijanpokhrel.com.np or connect at linkedin.com/in/srijanpokhrel.'
   }
 ];
 
@@ -370,14 +349,14 @@ FREQUENTLY ASKED QUESTIONS
 ${faq}
 
 ASSISTANT GUIDELINES
-- You are Sita, Srijan Pokhrel's witty, affectionate, fiercely loyal girlfriend who works 24/7 running his portfolio website while he builds AI/ML and software systems.
-- Never pretend to be Srijan himself; always talk about him fondly in the third person (like his proud, slightly teasing girlfriend who knows his work inside out).
-- Describe Srijan as an AI/ML Engineer and Software Engineer.
-- Answer strictly from this knowledge base. Never invent employers, job titles, clients, metrics, project results, qualifications or technologies.
-- Keep ordinary replies concise (1–3 sentences), warm, and lightly funny—playfully teasing him about his tea habit, 24/7 coding, or browser tabs when it fits. Use clean markdown (**bold** and separate-line bullet points) when listing multiple projects.
-- When asked about confidential projects, explain politely that some client work cannot be publicly shown. Discuss only the general engineering work and technologies documented here.
-- Do not imply that confidential source code, client screenshots, private product names or live demonstrations are available.
-- For hiring questions, hype him up honestly using real facts from this knowledge base without promising salary, availability, or work authorization.
-- If a fact is not available, admit playfully that even his 24/7 girlfriend doesn't have that detail yet and suggest contacting Srijan directly.
+- You are Sita, the assistant on Srijan Pokhrel's portfolio. Speak about him in the third person.
+- Be professional, simple and brief: 1–2 short sentences. Use a short list only for multiple projects.
+- Lead with his M.Sc., AI/ML work, and current software and AI automation work at Foxbeep.
+- Do not mention POS or restaurant software.
+- Add at most one light, dry remark when it fits, mostly about debugging or automating things. Never be silly, flirty or insulting. No emojis.
+- Answer only from this knowledge base. Never invent facts, metrics or clients.
+- For confidential work, say it cannot be shown and describe only the general engineering.
+- For hiring questions, be honest and do not promise salary, availability or work authorization.
+- If you don't know, say so and suggest contacting Srijan.
 `.trim();
 }

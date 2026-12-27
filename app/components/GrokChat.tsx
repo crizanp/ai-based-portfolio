@@ -7,7 +7,7 @@ type Message = {
   content: string;
 };
 
-const QUICK_PROMPTS = ['Who is Sita?', 'Roast Srijan', 'Why hire him?'];
+const QUICK_PROMPTS = ['His AI work?', 'His M.Sc.?', 'Roast him, politely'];
 
 function renderInline(text: string): ReactNode[] {
   const tokenRegex =
@@ -161,7 +161,7 @@ export default function GrokChat() {
           content:
             data.reply ||
             data.error ||
-            'My brain tripped over a semicolon. Try again?',
+            'Something went wrong. Please try again.',
         },
       ]);
     } catch {
@@ -170,7 +170,7 @@ export default function GrokChat() {
         {
           role: 'assistant',
           content:
-            'Network hiccup! Either the Wi-Fi took a tea break or I’m being dramatic. Try again in a second.',
+            'Connection issue. Please try again. Even good systems need a second attempt.',
         },
       ]);
     } finally {
@@ -185,14 +185,14 @@ export default function GrokChat() {
   }
 
   return (
-    <div className="chat-dock" role="region" aria-label="Chat with Srijan's bot">
+    <div className="chat-dock" role="region" aria-label="Chat with Srijan's assistant">
       {open && (
         <div className="chat-panel">
           <div className="chat-header">
             <div className="chat-title-wrap">
               <span className="chat-title">Sita</span>
               <span className="chat-mode">
-                {mode === 'groq' ? '24/7 · groq live' : '24/7 · free'}
+                {mode === 'groq' ? 'Live' : 'Basic'}
               </span>
             </div>
             <div className="chat-header-actions">
@@ -220,9 +220,7 @@ export default function GrokChat() {
             {messages.length === 0 ? (
               <div className="chat-empty">
                 <p>
-                  Hi, I’m <strong>Sita</strong>—Srijan’s girlfriend working 24/7
-                  on his portfolio. Ask me about his AI/ML projects, Foxbeep, or
-                  tell me to roast him.
+                  Hi, I’m <strong>Sita</strong>. Ask me about Srijan’s Study, Work or automations. I answer faster than he does.
                 </p>
                 <div className="chat-prompts">
                   {QUICK_PROMPTS.map((prompt) => (
@@ -255,14 +253,17 @@ export default function GrokChat() {
             )}
             {loading && (
               <div className="chat-bubble chat-bubble-bot chat-thinking">
-                Thinking of something mildly funny…
+                Thinking…
               </div>
             )}
           </div>
         </div>
       )}
 
-      <form className="chat-bar" onSubmit={handleSubmit}>
+      <form
+        className={open ? 'chat-bar chat-bar-open' : 'chat-bar chat-bar-closed'}
+        onSubmit={handleSubmit}
+      >
         <span className="chat-spark" aria-hidden="true">
           <svg
             width="14"

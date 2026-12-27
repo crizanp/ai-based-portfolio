@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import GrokChat from './components/GrokChat';
+import SiteControls from './components/SiteControls';
 import './globals.css';
 
 export const metadata: Metadata = {
@@ -19,7 +20,7 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en">
+    <html lang="en" data-theme="dark" data-view="desktop" suppressHydrationWarning>
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link
@@ -33,8 +34,17 @@ export default function RootLayout({
         />
       </head>
       <body>
-        {children}
-        <GrokChat />
+        <SiteControls />
+        <div className="viewport-shell">
+          <div className="viewport-frame">
+            <div className="iphone-island" aria-hidden="true">
+              <span className="iphone-camera" />
+            </div>
+            <div className="viewport-scroll">{children}</div>
+            <div className="iphone-home-bar" aria-hidden="true" />
+            <GrokChat />
+          </div>
+        </div>
       </body>
     </html>
   );
