@@ -286,7 +286,7 @@ export default function Home() {
         {/* Illustration */}
         <aside className="artwork" aria-label="Illustration">
           <img
-            src="/kathmandu-art.jpg"
+            src="/kathmandu-art-srijan.png"
             alt="Illustrated modern skyline above the Kathmandu Valley, terraced fields, and a white stupa"
           />
         </aside>
