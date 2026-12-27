@@ -105,7 +105,7 @@ export default function GrokChat() {
   const [open, setOpen] = useState(false);
   const [input, setInput] = useState('');
   const [loading, setLoading] = useState(false);
-  const [mode, setMode] = useState<'kb' | 'free' | 'groq'>('kb');
+  const [mode, setMode] = useState<'kb' | 'free' | 'live'>('kb');
   const [messages, setMessages] = useState<Message[]>([]);
   const dockRef = useRef<HTMLDivElement | null>(null);
   const scrollRef = useRef<HTMLDivElement | null>(null);
@@ -202,7 +202,7 @@ export default function GrokChat() {
 
       const data = (await res.json()) as {
         reply?: string;
-        mode?: 'kb' | 'free' | 'groq';
+        mode?: 'kb' | 'free' | 'live';
         error?: string;
       };
 
@@ -271,8 +271,8 @@ export default function GrokChat() {
             <div className="chat-title-wrap">
               <span className="chat-title">Sita</span>
               <span className="chat-mode">
-                {mode === 'groq'
-                  ? 'Live · Groq'
+                {mode === 'live'
+                  ? 'Live · Live'
                   : mode === 'kb'
                   ? 'Knowledge base'
                   : 'Basic'}
