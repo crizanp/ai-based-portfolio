@@ -107,6 +107,7 @@ export default function GrokChat() {
   const [loading, setLoading] = useState(false);
   const [mode, setMode] = useState<'kb' | 'free' | 'groq'>('kb');
   const [messages, setMessages] = useState<Message[]>([]);
+  const dockRef = useRef<HTMLDivElement | null>(null);
   const scrollRef = useRef<HTMLDivElement | null>(null);
   const inputRef = useRef<HTMLInputElement | null>(null);
   const sendMessageRef = useRef<(text: string) => Promise<void>>(
@@ -118,6 +119,49 @@ export default function GrokChat() {
       scrollRef.current.scrollTop = scrollRef.current.scrollHeight;
     }
   }, [messages, loading, open]);
+
+  useEffect(() => {
+    const dock = dockRef.current;
+    const viewport = window.visualViewport;
+    const mobileQuery = window.matchMedia('(max-width: 600px)');
+    if (!dock || !viewport || !mobileQuery.matches) return;
+
+    const updateViewport = () => {
+      const visibleHeight = viewport.height;
+      const keyboardInset =
+        document.activeElement === inputRef.current
+          ? Math.max(
+              0,
+              window.innerHeight - viewport.height - viewport.offsetTop
+            )
+          : 0;
+
+      dock.style.setProperty('--chat-visible-height', `${visibleHeight}px`);
+      dock.style.setProperty('--chat-keyboard-inset', `${keyboardInset}px`);
+
+      const messagesElement = scrollRef.current;
+      if (messagesElement) {
+        const distanceFromBottom =
+          messagesElement.scrollHeight -
+          messagesElement.scrollTop -
+          messagesElement.clientHeight;
+        if (distanceFromBottom < 48) {
+          messagesElement.scrollTop = messagesElement.scrollHeight;
+        }
+      }
+    };
+
+    updateViewport();
+    viewport.addEventListener('resize', updateViewport);
+    viewport.addEventListener('scroll', updateViewport);
+    window.addEventListener('resize', updateViewport);
+
+    return () => {
+      viewport.removeEventListener('resize', updateViewport);
+      viewport.removeEventListener('scroll', updateViewport);
+      window.removeEventListener('resize', updateViewport);
+    };
+  }, []);
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
@@ -215,7 +259,12 @@ export default function GrokChat() {
   }
 
   return (
-    <div className="chat-dock" role="region" aria-label="Chat with Srijan's assistant">
+    <div
+      ref={dockRef}
+      className="chat-dock"
+      role="region"
+      aria-label="Chat with Srijan's assistant"
+    >
       {open && (
         <div className="chat-panel">
           <div className="chat-header">

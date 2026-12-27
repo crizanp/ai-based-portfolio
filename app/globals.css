@@ -996,13 +996,24 @@ html[data-theme='light'] .chat-bar-closed {
 
   .chat-dock {
     width: min(440px, calc(100vw - 28px));
-    bottom: max(12px, env(safe-area-inset-bottom));
+    bottom: calc(
+      var(--chat-keyboard-inset, 0px) + max(12px, env(safe-area-inset-bottom))
+    );
     gap: 7px;
+    transition: bottom 120ms ease-out;
   }
 
   .chat-panel {
-    max-height: min(310px, 48vh);
+    max-height: min(
+      310px,
+      calc(var(--chat-visible-height, 100dvh) - 82px)
+    );
     border-radius: 14px;
+  }
+
+  .chat-messages {
+    min-height: 0;
+    flex: 1 1 auto;
   }
 
   .chat-header {
@@ -1249,12 +1260,15 @@ html[data-view='iphone'] .artwork img {
 html[data-view='iphone'] .chat-dock {
   position: absolute;
   left: 50%;
-  bottom: 20px;
+  bottom: calc(20px + var(--chat-keyboard-inset, 0px));
   width: calc(100% - 24px);
 }
 
 html[data-view='iphone'] .chat-panel {
-  max-height: 410px;
+  max-height: min(
+    410px,
+    calc(var(--chat-visible-height, 100dvh) - 82px)
+  );
 }
 
 html[data-view='iphone'] .chat-bubble {
