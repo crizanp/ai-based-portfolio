@@ -105,10 +105,13 @@ export default function GrokChat() {
   const [open, setOpen] = useState(false);
   const [input, setInput] = useState('');
   const [loading, setLoading] = useState(false);
-  const [mode, setMode] = useState<'free' | 'groq'>('free');
+  const [mode, setMode] = useState<'kb' | 'free' | 'groq'>('kb');
   const [messages, setMessages] = useState<Message[]>([]);
   const scrollRef = useRef<HTMLDivElement | null>(null);
   const inputRef = useRef<HTMLInputElement | null>(null);
+  const sendMessageRef = useRef<(text: string) => Promise<void>>(
+    async () => {}
+  );
 
   useEffect(() => {
     if (scrollRef.current) {
@@ -138,6 +141,8 @@ export default function GrokChat() {
     setInput('');
     setMessages(nextMessages);
     setLoading(true);
+    const startedAt = Date.now();
+    const minThinkingMs = 1200 + Math.floor(Math.random() * 450);
 
     try {
       const res = await fetch('/api/chat', {
@@ -153,9 +158,16 @@ export default function GrokChat() {
 
       const data = (await res.json()) as {
         reply?: string;
-        mode?: 'free' | 'groq';
+        mode?: 'kb' | 'free' | 'groq';
         error?: string;
       };
+
+      const elapsed = Date.now() - startedAt;
+      if (elapsed < minThinkingMs) {
+        await new Promise((resolve) =>
+          setTimeout(resolve, minThinkingMs - elapsed)
+        );
+      }
 
       if (data.mode) setMode(data.mode);
 
@@ -184,6 +196,19 @@ export default function GrokChat() {
     }
   }
 
+  sendMessageRef.current = sendMessage;
+
+  useEffect(() => {
+    const onAsk = (e: Event) => {
+      const prompt = (e as CustomEvent<{ prompt?: string }>).detail?.prompt;
+      if (prompt) {
+        void sendMessageRef.current(prompt);
+      }
+    };
+    window.addEventListener('sita:ask', onAsk);
+    return () => window.removeEventListener('sita:ask', onAsk);
+  }, []);
+
   function handleSubmit(e: FormEvent) {
     e.preventDefault();
     void sendMessage(input);
@@ -197,7 +222,11 @@ export default function GrokChat() {
             <div className="chat-title-wrap">
               <span className="chat-title">Sita</span>
               <span className="chat-mode">
-                {mode === 'groq' ? 'Live' : 'Basic'}
+                {mode === 'groq'
+                  ? 'Live · Groq'
+                  : mode === 'kb'
+                  ? 'Knowledge base'
+                  : 'Basic'}
               </span>
             </div>
             <div className="chat-header-actions">

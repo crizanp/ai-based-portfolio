@@ -285,10 +285,25 @@ export default function Home() {
 
         {/* Illustration */}
         <aside className="artwork" aria-label="Illustration">
-          <img
-            src="/kathmandu-art-srijan.png"
-            alt="Illustrated modern skyline above the Kathmandu Valley, terraced fields, and a white stupa"
-          />
+          <div className="artwork-frame">
+            <img
+              src="/kathmandu-art-srijan.png"
+              alt="Illustrated modern skyline above the Kathmandu Valley, terraced fields, and a white stupa"
+            />
+            <button
+              type="button"
+              className="artwork-summary-btn"
+              onClick={() =>
+                window.dispatchEvent(
+                  new CustomEvent('sita:ask', {
+                    detail: { prompt: 'Summarize this image' },
+                  })
+                )
+              }
+            >
+              Summarize this image ↗
+            </button>
+          </div>
         </aside>
       </div>
     </main>

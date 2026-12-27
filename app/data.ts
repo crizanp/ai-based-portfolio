@@ -42,6 +42,8 @@ export const profileKnowledge = {
   linkedin: 'https://www.linkedin.com/in/srijanpokhrel',
   email: 'srijan.082msise017@tcioe.edu.np',
   calendly: 'https://calendly.com/srijan-082msise017-tcioe/30min',
+  artworkCaption:
+    'My beautiful Nepal! 🇳🇵❤️ From my favourite Swayambhu to Pashupatinath, from the mighty Himalayas to the green hills and beautiful Terai. Temples, mountains, greenery, and a whole lot of love. Proud to call this little paradise my home! 🏔️🌿',
 
   introduction:
     'Srijan Pokhrel is an AI/ML Engineer and Software Engineer in Kathmandu, pursuing an M.Sc. in Informatics and Intelligent Systems Engineering. His current work focuses on AI, software and automation.',
@@ -312,6 +314,9 @@ Website: ${profileKnowledge.website}
 LinkedIn: ${profileKnowledge.linkedin}
 Email: ${profileKnowledge.email}
 Calendly (30-min meeting): ${profileKnowledge.calendly}
+
+FEATURED NEPAL ARTWORK
+${profileKnowledge.artworkCaption}
 
 INTRODUCTION
 ${profileKnowledge.introduction}

@@ -36,9 +36,16 @@ function makeSeed(input: string, historyLength: number): number {
   return textSeed + historyLength * 17;
 }
 
-function generateFallbackReply(rawInput: string, historyLength: number): string {
+function findKnowledgeBaseReply(
+  rawInput: string,
+  historyLength: number
+): string | null {
   const q = rawInput.toLowerCase().trim();
   const seed = makeSeed(q, historyLength);
+
+  if (/(summarize this image|about this image|this artwork|the image|this illustration|describe this image|swayambhu|pashupatinath|terai|himalayas|my beautiful nepal)/.test(q)) {
+    return 'My beautiful Nepal! 🇳🇵❤️ From my favourite **Swayambhu** to **Pashupatinath**, from the mighty **Himalayas** to the green hills and beautiful **Terai**. Temples, mountains, greenery, and a whole lot of love. Proud to call this little paradise my home! 🏔️🌿';
+  }
 
   if (/\b(hi|hello|hey|yo|sup|namaste|hola|sanchai)\b/.test(q)) {
     return pick(
@@ -152,6 +159,11 @@ function generateFallbackReply(rawInput: string, historyLength: number): string 
     );
   }
 
+  return null;
+}
+
+function getUnknownFallback(rawInput: string, historyLength: number): string {
+  const seed = makeSeed(rawInput.toLowerCase().trim(), historyLength);
   return pick(
     [
       'Even his 24/7 girlfriend doesn’t have that detail written down! Ask me about Srijan’s AI/ML projects, Foxbeep experience, skills, or contact info.',
@@ -204,6 +216,13 @@ export async function POST(req: NextRequest) {
     );
   }
 
+  // 1. Always answer from the local knowledge base first (instant & accurate).
+  const kbReply = findKnowledgeBaseReply(lastUserMessage.content, messages.length);
+  if (kbReply) {
+    return NextResponse.json({ reply: kbReply, mode: 'kb' });
+  }
+
+  // 2. Only call Groq for questions outside the local knowledge base.
   const groqApiKey = process.env.GROQ_API_KEY;
 
   if (groqApiKey) {
@@ -248,12 +267,12 @@ export async function POST(req: NextRequest) {
         'Groq chat request error:',
         error instanceof Error ? error.message : 'Unknown error'
       );
-      // Fall through to the local responder if the provider is unavailable.
+      // Fall through to the local fallback if the provider is unavailable.
     }
   }
 
   return NextResponse.json({
-    reply: generateFallbackReply(lastUserMessage.content, messages.length),
+    reply: getUnknownFallback(lastUserMessage.content, messages.length),
     mode: 'free'
   });
 }
