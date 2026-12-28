@@ -47,13 +47,17 @@ function findKnowledgeBaseReply(
     const titleMatch = rawInput.match(
       /summarize this (?:note|post) in a simple way:\s*"([^"]+)"/i
     );
-    const contentMatch = rawInput.match(/Full content:\s*(.+)$/is);
     const title = titleMatch?.[1];
-    const content = contentMatch?.[1]?.trim();
+    const contentMarker = 'Full content:';
+    const contentMarkerIndex = rawInput.indexOf(contentMarker);
+    const content =
+      contentMarkerIndex >= 0
+        ? rawInput.slice(contentMarkerIndex + contentMarker.length).trim()
+        : '';
 
     if (title && content) {
       const sentences = content
-        .split(/(?<=[.!?])\s+|\n+/)
+        .split(/\n+|[.!?]\s+/)
         .map((item) => item.trim())
         .filter((item) => item.length > 30)
         .filter((item, index, items) => items.indexOf(item) === index)
