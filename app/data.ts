@@ -156,7 +156,7 @@ export const profileKnowledge = {
 export const projects: Project[] = [
   {
     slug: '3d-portfolio',
-    title: '3D Portfolio — Scroll-Driven Experience',
+    title: '3D Portfolio | Scroll-Driven Experience',
     category: 'Interactive Design · 3D Web Experience',
     liveUrl: 'https://3d.srijanpokhrel.com.np',
     description:
@@ -167,19 +167,19 @@ export const projects: Project[] = [
     visibility: 'public'
   },
   {
-    slug: 'foxbeep',
-    title: 'Foxbeep — AI-Powered Software Platform',
-    category: 'AI · Automation · Full-Stack',
+    slug: 'ai-based-portfolio-assistant',
+    title: 'AI-Based Portfolio Assistant',
+    category: 'AI · Natural Language Processing',
     description:
-      'AI-powered software products and business automation built for practical, real-world workflows.',
+      'An AI-powered assistant designed to provide concise and informative responses about my portfolio and projects.',
     contribution:
-      'Working on software products, AI integrations, automation workflows, full-stack development and backend architecture.',
-    technologies: ['Next.js', 'Node.js', 'PostgreSQL', 'Prisma', 'Redis', 'React Native'],
+      'Developed the AI model and integrated it with the portfolio website to enable seamless interaction and information retrieval.',
+    technologies: ['Python', 'Machine Learning', 'Natural Language Processing'],
     visibility: 'public'
   },
   {
     slug: 'kati-rupaya',
-    title: 'Kati Rupaya — Nepali Currency Recognition',
+    title: 'nepali-currency-recognization-system',
     category: 'Computer Vision · Machine Learning · Mobile',
     description:
       'A mobile-oriented computer vision project designed to recognize Nepali banknotes and communicate the result through audio and visual feedback.',
@@ -290,7 +290,7 @@ export const frequentlyAskedQuestions = [
   }
 ];
 
-/** Creates factual context for the server-side portfolio assistant (Sita). */
+/** Creates factual context for the server-side portfolio assistant (Sumi). */
 export function buildKnowledgeContext(): string {
   const skillGroups = Object.entries(profileKnowledge.technicalSkills)
     .map(([group, skills]) => `${group}: ${skills.join(', ')}`)
@@ -391,7 +391,7 @@ FREQUENTLY ASKED QUESTIONS
 ${faq}
 
 ASSISTANT GUIDELINES
-- You are Sita, the assistant on Srijan Pokhrel's portfolio. Speak about him in the third person.
+- You are Sumi, the assistant on Srijan Pokhrel's portfolio. Speak about him in the third person.
 - Be professional, simple and brief: 1–2 short sentences. Use a short list only for multiple projects.
 - Lead with his M.Sc., AI/ML work, and current software and AI automation work at Foxbeep.
 - Do not mention POS or restaurant software.

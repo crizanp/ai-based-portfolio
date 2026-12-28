@@ -245,8 +245,8 @@ export default function GrokChat() {
         void sendMessageRef.current(prompt);
       }
     };
-    window.addEventListener('sita:ask', onAsk);
-    return () => window.removeEventListener('sita:ask', onAsk);
+    window.addEventListener('sumi:ask', onAsk);
+    return () => window.removeEventListener('sumi:ask', onAsk);
   }, []);
 
   function handleSubmit(e: FormEvent) {
@@ -265,7 +265,7 @@ export default function GrokChat() {
         <div className="chat-panel">
           <div className="chat-header">
             <div className="chat-title-wrap">
-              <span className="chat-title">Sita</span>
+              <span className="chat-title">Sumi</span>
               <span className="chat-mode">Live</span>
             </div>
             <div className="chat-header-actions">
@@ -293,7 +293,7 @@ export default function GrokChat() {
             {messages.length === 0 ? (
               <div className="chat-empty">
                 <p>
-                  Hi, I’m <strong>Sita</strong>. Ask me about Srijan’s Study, Work or automations. I answer faster than he does.
+                  Hi, I’m <strong>Sumi</strong>. Ask me about Srijan’s Study, Work or automations. I answer faster than he does.
                 </p>
                 <div className="chat-prompts">
                   {QUICK_PROMPTS.map((prompt) => (
@@ -357,8 +357,8 @@ export default function GrokChat() {
           value={input}
           onFocus={() => setOpen(true)}
           onChange={(e) => setInput(e.target.value)}
-          placeholder="Ask Sita about Srijan"
-          aria-label="Message Sita, Srijan's portfolio assistant"
+          placeholder="Ask Sumi about Srijan"
+          aria-label="Message Sumi, Srijan's portfolio assistant"
           maxLength={500}
         />
         <button

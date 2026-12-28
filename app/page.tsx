@@ -322,7 +322,7 @@ export default function Home() {
         <aside className="artwork" aria-label="Illustration">
           <div className="artwork-frame">
             <img
-              src="/kathmandu-art-srijan.png"
+              src="/kathmandu-art.jpg"
               alt="Illustrated modern skyline above the Kathmandu Valley, terraced fields, and a white stupa"
             />
             <button
@@ -330,7 +330,7 @@ export default function Home() {
               className="artwork-summary-btn"
               onClick={() =>
                 window.dispatchEvent(
-                  new CustomEvent('sita:ask', {
+                  new CustomEvent('sumi:ask', {
                     detail: { prompt: 'Summarize this image' },
                   })
                 )

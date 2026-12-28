@@ -48,12 +48,17 @@ export default function NotePage({ params }: { params: { slug: string } }) {
       </Link>
       <h1 className="article-title">{note.title}</h1>
       <p className="article-byline">Srijan Pokhrel</p>
-
-      <aside className="post-summary" aria-label="Simple summary">
-        <span className="post-summary-label">In short</span>
-        <p>{note.summary}</p>
-        <PostSummary title={note.title} summary={note.summary} />
-      </aside>
+      <PostSummary
+        title={note.title}
+        contentKind="note"
+        content={[
+          note.summary,
+          ...note.sections.flatMap((section) => [
+            section.heading,
+            ...section.points,
+          ]),
+        ].join('\n')}
+      />
 
       {note.sections.map((section) => (
         <section className="note-section" key={section.heading}>

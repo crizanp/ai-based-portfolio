@@ -50,12 +50,11 @@ export default function BlogPage({ params }: { params: { slug: string } }) {
       <p className="article-byline">
         {post.date} · Srijan Pokhrel
       </p>
-
-      <aside className="post-summary" aria-label="Simple summary">
-        <span className="post-summary-label">In short</span>
-        <p>{post.summary}</p>
-        <PostSummary title={post.title} summary={post.summary} />
-      </aside>
+      <PostSummary
+        title={post.title}
+        contentKind="post"
+        content={[post.summary, ...post.paragraphs].join('\n')}
+      />
 
       <div className="article-body">
         {post.paragraphs.map((p) => (

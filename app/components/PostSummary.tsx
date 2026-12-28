@@ -2,25 +2,30 @@
 
 type PostSummaryProps = {
   title: string;
-  summary: string;
+  content: string;
+  contentKind?: 'note' | 'post';
 };
 
-export default function PostSummary({ title, summary }: PostSummaryProps) {
+export default function PostSummary({
+  title,
+  content,
+  contentKind = 'post',
+}: PostSummaryProps) {
   return (
     <button
       type="button"
       className="ai-summary-btn"
       onClick={() =>
         window.dispatchEvent(
-          new CustomEvent('sita:ask', {
+          new CustomEvent('sumi:ask', {
             detail: {
-              prompt: `Summarize this post in a simple way: "${title}". Key points: ${summary}`,
+              prompt: `Summarize this ${contentKind} in a simple way: "${title}". Full content: ${content}`,
             },
           })
         )
       }
     >
-      Summarize with AI ↗
+      Summarize this {contentKind} with AI ↗
     </button>
   );
 }
